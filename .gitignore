@@ -1,0 +1,12 @@
+# secrets
+.env
+*.env
+!config.example.env
+*keypair*.json
+# generated output
+data/
+*.tmp
+# python
+__pycache__/
+*.pyc
+.venv/
