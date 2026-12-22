@@ -611,7 +611,8 @@ def topbar(s, base: str = "") -> str:
                  f"</span><span class='fresh-t'>Snapshot <time datetime='{e(s.get('generated_at') or '')}'>"
                  f"{e(human_utc(s))}</time></span></div>")
         nav = ("<nav class='nav' aria-label='Sections'><a href='#overview'>Overview</a><a href='#stress'>Stress test</a>"
-               "<a href='#positions'>Positions</a><a href='#method'>Method</a><a href='#api'>API</a></nav>")
+               "<a href='#positions'>Positions</a><a href='#method'>Method</a><a href='#api'>API</a>"
+               "<a href='jupiter/'>Jupiter Lend <small>beta</small></a></nav>")
     return f"""<a class='skip' href='#main'>Skip to content</a><div class='beam' aria-hidden='true'></div>
 <header class='top'><div class='top-in'>
  <a class='brand' href='{base or './'}'>{LOGO}<span><b>{e(PRODUCT)}</b><small>by {e(BRAND)}</small></span></a>

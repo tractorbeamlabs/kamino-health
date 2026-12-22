@@ -49,6 +49,7 @@ def config() -> dict:
         "min_debt": float(os.getenv("KH_MIN_DEBT_USD", "10")),
         "big_loan": float(os.getenv("KH_BIG_LOAN_USD", "1000")),
         # browser live mode: a CORS-enabled RPC without an API key (it is published in the page); "off" disables it
+        "jupiter": os.getenv("KH_JUPITER", "on").lower() != "off",
         "live_rpc": None if os.getenv("KH_LIVE_RPC", "").lower() == "off" else (os.getenv("KH_LIVE_RPC") or LIVE_RPC),
     }
 
@@ -69,7 +70,16 @@ def run_once(cfg: dict, refresh_s: int | None, quiet: bool = False) -> dict:
     st = MarketState(rpc, cfg["market"])
     st.load()
     snap = build(st, cfg["label"], cfg["min_debt"], cfg["big_loan"], live_rpc=cfg["live_rpc"])
-    write_site(cfg["out_dir"], snap, refresh_s)
+    jup = None
+    if cfg["jupiter"]:   # prototype: Jupiter Lend page; a failure here never blocks the Kamino snapshot
+        try:
+            from . import jupiter
+            jl = jupiter.JupiterLend(rpc)
+            jl.load()
+            jup = jupiter.build(jl, cfg["min_debt"], cfg["big_loan"])
+        except Exception as ex:  # noqa: BLE001
+            log.warning("jupiter lend snapshot failed: %s", str(ex)[:200])
+    write_site(cfg["out_dir"], snap, refresh_s, jupiter=jup)
     if not quiet:
         print(render_text(snap))
     return snap

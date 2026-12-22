@@ -43,7 +43,7 @@ def copy_static(out_dir: str) -> None:
         shutil.copytree(WEB_DIR, out_dir, dirs_exist_ok=True)
 
 
-def write_site(out_dir: str, snap: dict, refresh_s=None, site_url: str | None = None) -> None:
+def write_site(out_dir: str, snap: dict, refresh_s=None, site_url: str | None = None, jupiter: dict | None = None) -> None:
     site_url = site_url or os.getenv("KH_SITE_URL") or DEFAULT_SITE_URL
     site_url = site_url if site_url.endswith("/") else site_url + "/"
     os.makedirs(out_dir, exist_ok=True)
@@ -54,9 +54,15 @@ def write_site(out_dir: str, snap: dict, refresh_s=None, site_url: str | None = 
     write_atomic(os.path.join(out_dir, "data", "latest.json"), blob)
     write_atomic(os.path.join(out_dir, "index.html"), render(snap, refresh_s, site_url, v))
     write_atomic(os.path.join(out_dir, "404.html"), render_404(site_url, v))
+    if jupiter:   # prototype second protocol: <site>/jupiter/ and data/jupiter.json
+        from .render_jupiter import render_jupiter
+        write_atomic(os.path.join(out_dir, "data", "jupiter.json"), json.dumps(jupiter, indent=1))
+        write_atomic(os.path.join(out_dir, "jupiter", "index.html"), render_jupiter(jupiter, site_url, v))
     write_atomic(os.path.join(out_dir, "robots.txt"), f"User-agent: *\nAllow: /\n\nSitemap: {site_url}sitemap.xml\n")
     lastmod = (snap.get("generated_at") or "")[:10]
     write_atomic(os.path.join(out_dir, "sitemap.xml"),
                  "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">"
                  f"<url><loc>{site_url}</loc>{f'<lastmod>{lastmod}</lastmod>' if lastmod else ''}"
-                 "<changefreq>hourly</changefreq></url></urlset>\n")
+                 "<changefreq>hourly</changefreq></url>"
+                 + (f"<url><loc>{site_url}jupiter/</loc><changefreq>hourly</changefreq></url>" if jupiter else "")
+                 + "</urlset>\n")
