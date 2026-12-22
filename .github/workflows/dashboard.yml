@@ -5,7 +5,7 @@ name: dashboard
 
 on:
   schedule:
-    - cron: "*/15 * * * *"   # GitHub may delay scheduled runs by a few minutes
+    - cron: "7,22,37,52 * * * *"   # odd minutes: GitHub drops or delays more runs at :00/:15
   workflow_dispatch:
   push:
     branches: [main]
