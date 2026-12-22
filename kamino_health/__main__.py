@@ -1,8 +1,8 @@
 """Command line entry point.
 
-  python -m kamino_health snapshot            one snapshot -> OUT_DIR/snapshot.json + OUT_DIR/index.html, text to stdout
+  python -m kamino_health snapshot            one snapshot -> static site in OUT_DIR (index.html, data/latest.json, ...), text to stdout
   python -m kamino_health loop --every 600    keep regenerating (minimum 60 s between runs)
-  python -m kamino_health render FILE.json    re-render HTML/text from an existing snapshot (no RPC)
+  python -m kamino_health render FILE.json    re-render HTML/text (or --site DIR) from an existing snapshot (no RPC)
   python -m kamino_health validate            compare our health math with the program's own stored health
 """
 from __future__ import annotations
@@ -19,6 +19,7 @@ from .layout import MAIN_MARKET
 from .render_html import render as render_html
 from .render_text import render as render_text
 from .rpc import Rpc, safe_host
+from .site import write_site
 from .snapshot import build
 
 PUBLIC_RPC = "https://api.mainnet-beta.solana.com"
@@ -66,9 +67,7 @@ def run_once(cfg: dict, refresh_s: int | None, quiet: bool = False) -> dict:
     st = MarketState(rpc, cfg["market"])
     st.load()
     snap = build(st, cfg["label"], cfg["min_debt"], cfg["big_loan"])
-    os.makedirs(cfg["out_dir"], exist_ok=True)
-    write_atomic(os.path.join(cfg["out_dir"], "snapshot.json"), json.dumps(snap, indent=1))
-    write_atomic(os.path.join(cfg["out_dir"], "index.html"), render_html(snap, refresh_s))
+    write_site(cfg["out_dir"], snap, refresh_s)
     if not quiet:
         print(render_text(snap))
     return snap
@@ -85,6 +84,7 @@ def main(argv=None) -> int:
     rp = sub.add_parser("render", help="render an existing snapshot JSON")
     rp.add_argument("file")
     rp.add_argument("--html", help="write HTML here")
+    rp.add_argument("--site", help="write the whole static site (HTML, JSON API, assets) into this directory")
     vp = sub.add_parser("validate", help="cross-check our health against Kamino's public API")
     vp.add_argument("--n", type=int, default=20, help="number of loans to compare")
     a = ap.parse_args(argv)
@@ -107,6 +107,8 @@ def main(argv=None) -> int:
         snap = json.load(open(a.file, encoding="utf-8"))
         if a.html:
             write_atomic(a.html, render_html(snap))
+        if a.site:
+            write_site(a.site, snap)
         print(render_text(snap))
     elif a.cmd == "validate":
         from .validate import run as validate_run

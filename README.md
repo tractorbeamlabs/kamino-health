@@ -11,8 +11,9 @@ the program's own rules, and publishes:
   tokens lose value against SOL
 - the **prices** used (Scope oracle, with age) and each asset's liquidation threshold / borrow factor
 
-Output is a small JSON snapshot (stable schema, below) and a single self-contained HTML page (no JavaScript, no
-external assets) that can be served from anywhere, plus a plain-text terminal view.
+Output is a small JSON snapshot (stable schema, below) and a static dashboard site (server-rendered HTML with
+charts, light/dark themes and a JSON API; a small vanilla JS file adds tooltips, sorting and filtering, but every
+number is in the HTML), plus a plain-text terminal view. No framework, no build step, no CDN.
 
 ## Why it matters
 
@@ -37,21 +38,21 @@ sends compressed account data: ~10x less bandwidth).
 git clone https://github.com/tractorbeamlabs/kamino-health && cd kamino-health
 cp config.example.env .env          # then edit: set KAMINO_RPC_URL to your RPC provider (optional)
 pip install zstandard               # optional, recommended
-python -m kamino_health snapshot    # -> data/snapshot.json, data/index.html, text summary on stdout
+python -m kamino_health snapshot    # -> static site in data/ (index.html, data/latest.json, ...), text on stdout
 ```
 
 Other commands:
 
 ```bash
 python -m kamino_health loop --every 600         # regenerate every 10 min (min 60 s); page auto-refreshes
-python -m kamino_health render data/snapshot.json --html out.html   # re-render, no RPC
+python -m kamino_health render data/snapshot.json --site out/     # re-render the whole site, no RPC
 python -m kamino_health validate --n 20          # cross-check health against Kamino's public API
 python -m unittest discover -s tests             # offline tests
 ```
 
 Serve `data/` with any static web server (nginx, Cloudflare Pages, S3...).
 
-**Live dashboard:** https://tractorbeamlabs.github.io/kamino-health/ (JSON: [`snapshot.json`](https://tractorbeamlabs.github.io/kamino-health/snapshot.json)). It is rebuilt about every 15 minutes by the GitHub Actions workflow in [`.github/workflows/dashboard.yml`](.github/workflows/dashboard.yml), which runs the tests, takes a snapshot and publishes it to GitHub Pages. To run your own copy, fork the repo, set Pages to "GitHub Actions" and optionally add a `KAMINO_RPC_URL` repository secret.
+**Live dashboard:** https://tractorbeamlabs.github.io/kamino-health/ (JSON API: [`data/latest.json`](https://tractorbeamlabs.github.io/kamino-health/data/latest.json); the same file is also served at `snapshot.json` for older links). It is rebuilt about every 15 minutes by the GitHub Actions workflow in [`.github/workflows/dashboard.yml`](.github/workflows/dashboard.yml), which runs the tests, takes a snapshot and publishes it to GitHub Pages. To run your own copy, fork the repo, set Pages to "GitHub Actions" and optionally add a `KAMINO_RPC_URL` repository secret.
 
 ### Configuration (environment variables or `.env`)
 
@@ -60,7 +61,8 @@ Serve `data/` with any static web server (nginx, Cloudflare Pages, S3...).
 | `KAMINO_RPC_URL` | `https://api.mainnet-beta.solana.com` | Solana RPC endpoint. Keys in the URL are never logged. |
 | `KAMINO_MARKET` | `7u3HeHxYDLhnCoErrtycNokbQYbWGzLs6JSDqGAv5PfF` | Lending market (Main). Other Kamino markets work too. |
 | `KAMINO_MARKET_LABEL` | `Main` | Name shown on the page. |
-| `KH_OUT_DIR` | `data` | Where `snapshot.json` and `index.html` are written. |
+| `KH_OUT_DIR` | `data` | Where the static site (`index.html`, `data/latest.json`, `snapshot.json`, assets) is written. |
+| `KH_SITE_URL` | `https://tractorbeamlabs.github.io/kamino-health/` | Public URL of the site (canonical link, social cards, sitemap). |
 | `KH_MIN_DEBT_USD` | `10` | Loans with less debt are counted separately as dust. |
 | `KH_BIG_LOAN_USD` | `1000` | Minimum debt for the "closest loans" table. |
 
@@ -83,7 +85,7 @@ Solana RPC ──► rpc.py (JSON-RPC, retry/back-off, base64/zstd)
                ▼
             snapshot.py bands, pairs, top loans, stress table  ──►  snapshot.json
                │
-               ├──► render_html.py  index.html (self-contained, embeds the JSON)
+               ├──► render_html.py + site.py  index.html, 404.html, data/latest.json, assets (kamino_health/web/)
                └──► render_text.py  terminal summary
 ```
 
