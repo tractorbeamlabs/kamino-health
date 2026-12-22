@@ -2,7 +2,9 @@
 
 Everything a reader needs is in the server-rendered HTML (numbers, charts as HTML/SVG, tables), so the page works
 without JavaScript. assets/app.js only adds: relative "updated X min ago", tooltips, the stress-chart crosshair,
-table sorting/filtering, tabs, the theme toggle and a "new snapshot available" notice.
+table sorting/filtering, tabs, the theme toggle, a "new snapshot available" notice and live mode, which re-reads the
+oracle prices and the tracked loans from Solana in the browser and recomputes their health with assets/health.js
+(a port of health.py checked against it in CI). Market-wide figures always stay the snapshot's.
 The snapshot itself is embedded as <script type="application/json" id="snapshot"> for anyone scraping the page,
 and published separately as data/latest.json.
 
@@ -109,14 +111,16 @@ def legend(items) -> str:
             "".join(f"<li><span class='key' style='background:{c}'></span>{e(lbl)}</li>" for lbl, c in items) + "</ul>")
 
 
-def simple_table(head, rows, cls: str = "") -> str:
-    """head: [(label, numeric?)]; rows: list of list of (display_html, sort_value)."""
+def simple_table(head, rows, cls: str = "", row_attrs=None) -> str:
+    """head: [(label, numeric?)]; rows: list of list of (display_html, sort_value); row_attrs: optional extra
+    attribute HTML per row."""
     th = "".join(f"<th scope='col' class='{'num' if isnum else ''}'>{e(h)}</th>" for h, isnum in head)
     body = []
-    for r in rows:
+    for i, r in enumerate(rows):
         tds = "".join(f"<td class='{'num' if isnum else ''}' data-v='{e(sv)}'>{disp}</td>"
                       for (h, isnum), (disp, sv) in zip(head, r))
-        body.append(f"<tr>{tds}</tr>")
+        attrs = row_attrs[i] if row_attrs else ""
+        body.append(f"<tr{attrs}>{tds}</tr>")
     return f"<table class='data {cls}'><thead><tr>{th}</tr></thead><tbody>{''.join(body)}</tbody></table>"
 
 
@@ -377,18 +381,22 @@ def position_rows(rows, with_ltv: bool) -> str:
         cells = [
             (f"<a href='https://solscan.io/account/{e(ob)}' rel='noopener' target='_blank' title='{e(ob)}'>"
              f"<code>{e(short_addr(ob))}</code><span class='sr'> (opens Solscan)</span></a>", ob, ""),
-            (f"{num(x['health']):.4f}" if x.get("health") is not None else "–", num(x.get("health")), "num"),
-            (badge, dn, "num"),
-            (money(x.get("debt_usd")), num(x.get("debt_usd")), "num"),
+            (f"{num(x['health']):.4f}" if x.get("health") is not None else "–", num(x.get("health")), "num", "health"),
+            (badge, dn, "num", "dist"),
+            (money(x.get("debt_usd")), num(x.get("debt_usd")), "num", "debt"),
         ]
         if with_ltv:
-            cells += [(money(x.get("collateral_usd")), num(x.get("collateral_usd")), "num"),
-                      (pct(x.get("ltv")), num(x.get("ltv")), "num"),
-                      (pct(x.get("liquidation_ltv")), num(x.get("liquidation_ltv")), "num")]
+            cells += [(money(x.get("collateral_usd")), num(x.get("collateral_usd")), "num", "coll"),
+                      (pct(x.get("ltv")), num(x.get("ltv")), "num", "ltv"),
+                      (pct(x.get("liquidation_ltv")), num(x.get("liquidation_ltv")), "num", "liqltv")]
         cells.append((f"{e(coll)} → {e(debt)}" + (" <span class='tag'>loop</span>" if loop else ""),
                       f"{coll}>{debt}", "assets"))
-        tds = "".join(f"<td class='{c}' data-v='{e(v)}'>{h}</td>" for h, v, c in cells)
-        out.append(f"<tr data-s='{e(search)}' data-loop='{1 if loop else 0}'>{tds}</tr>")
+        # data-k marks the cells live mode (app.js) recomputes in the browser
+        tds = ""
+        for c in cells:
+            k = f" data-k='{c[3]}'" if len(c) > 3 else ""
+            tds += f"<td class='{c[2]}'{k} data-v='{e(c[1])}'>{c[0]}</td>"
+        out.append(f"<tr data-ob='{e(ob)}' data-s='{e(search)}' data-loop='{1 if loop else 0}'>{tds}</tr>")
     return "".join(out)
 
 
@@ -456,14 +464,33 @@ def reserves_section(s: dict) -> str:
              (f"{num(r.get('borrow_factor')):.2f}" if r.get("borrow_factor") is not None else "–",
               num(r.get("borrow_factor")))] for r in res]
     t = simple_table([("Asset", False), ("Family", False), ("Price (USD)", True), ("Source", False),
-                      ("Oracle age", True), ("Liq. threshold", True), ("Borrow factor", True)], rows, "sortable")
+                      ("Oracle age", True), ("Liq. threshold", True), ("Borrow factor", True)], rows, "sortable",
+                     [f" data-res='{e(r.get('reserve'))}'" for r in res])
     return (f"<section class='card wide' id='prices' aria-labelledby='prices-h'><details class='fold'>"
-            f"<summary><span><h2 id='prices-h'>Prices and risk parameters used</h2><span class='card-sub'>{len(res)} "
-            f"reserves · Scope oracle prices read at the same moment as the loans</span></span></summary>"
+            f"<summary><span><h2 id='prices-h'>Prices and risk parameters used</h2><span class='card-sub' "
+            f"id='prices-sub'>{len(res)} reserves · Scope oracle prices read at the same moment as the loans</span>"
+            f"</span></summary>"
             f"<div class='scroll'>{t}</div></details></section>")
 
 
 # ---------------------------------------------------------------- method / API
+def live_line(s: dict) -> str:
+    lv = s.get("live") or {}
+    if not lv.get("rpc"):
+        return ""
+    cad = lv.get("cadence_s") or {}
+    host = urlparse(str(lv["rpc"])).hostname or "a public RPC"
+    n = len(lv.get("obligations") or [])
+    return (f"<p class='fine live-how'><b>How live mode works.</b> Between snapshots your browser re-reads the Scope "
+            f"oracle prices about every {int(num(cad.get('prices', 10)))} s and the {n} loans listed under Riskiest "
+            f"positions about every {int(num(cad.get('obligations', 15)))} s straight from Solana "
+            f"(<code>getMultipleAccounts</code> on {e(host)}, only the bytes the math needs; reserve interest rates "
+            f"and cToken rates every {int(num(cad.get('reserves', 60)))} s), then recomputes their health with the "
+            "same formula in JavaScript, checked against the Python in CI. Market-wide totals, bands and the stress "
+            "test are not recomputed and stay as of the snapshot. It pauses while the tab is hidden and falls back "
+            "to the snapshot if the RPC is unavailable; without JavaScript the page shows the snapshot.</p>")
+
+
 def method_section(s: dict) -> str:
     shocks = (s.get("stress") or {}).get("shocks_pct") or []
     shock_txt = ", ".join(f"{x}%" for x in shocks) or "a set of steps"
@@ -498,7 +525,7 @@ def method_section(s: dict) -> str:
   <li>One market ({label}) is tracked. Snapshot only: nothing is stored between runs.</li>
  </ul><p class='fine'>Verification: the repository's <code>validate</code> command cross-checks this health
  computation against Kamino's public API, and offline unit tests check decoding, interest accrual, elevation groups
- and the stress math. Method and results: <a href='{REPO_URL}#verification'>README</a>.</p></div>
+ and the stress math. Method and results: <a href='{REPO_URL}#verification'>README</a>.</p>{live_line(s)}</div>
 </section>"""
 
 
@@ -638,6 +665,7 @@ def render(s: dict, refresh_s=None, site_url: str = DEFAULT_SITE_URL, versions=N
     blob = (json.dumps(s, separators=(",", ":"))
             .replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026"))
     script = f"assets/app.js?v={v['assets/app.js']}" if v.get("assets/app.js") else "assets/app.js"
+    hjs = f"assets/health.js?v={v['assets/health.js']}" if v.get("assets/health.js") else "assets/health.js"
     poll = f" data-poll='{int(refresh_s)}'" if refresh_s else ""
     return (head(title, site_url, v, refresh_s=refresh_s) + f"\n<body{poll}>\n" + topbar(s) +
             "<div class='notice' id='notice' role='status' hidden><span>A newer snapshot is available.</span>"
@@ -645,7 +673,7 @@ def render(s: dict, refresh_s=None, site_url: str = DEFAULT_SITE_URL, versions=N
             f"<main id='main' class='wrap'>{intro}{''.join(sections)}</main>" + footer(s) +
             "<div class='tt' id='tt' role='tooltip' hidden></div>"
             f"<script type='application/json' id='snapshot'>{blob}</script>"
-            f"<script src='{script}' defer></script>\n</body>\n</html>\n")
+            f"<script src='{hjs}' defer></script><script src='{script}' defer></script>\n</body>\n</html>\n")
 
 
 def render_404(site_url: str = DEFAULT_SITE_URL, versions=None) -> str:

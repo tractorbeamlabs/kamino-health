@@ -27,6 +27,23 @@ class R(unittest.TestCase):
         self.assertIn("data-poll='900'", h)
         self.assertNotIn("<script>alert", h)
 
+    def test_live_mode_hooks(self):
+        """Live mode (app.js) finds the loans and prices it updates through data attributes; the method section
+        explains it. Without a live section, none of it is rendered."""
+        self.assertIn("live", self.snap)
+        h = render(self.snap)
+        self.assertIn("How live mode works", h)
+        self.assertIn("assets/health.js", h)
+        ob = self.snap["top_loans"][0]["obligation"]
+        self.assertIn(f"data-ob='{ob}'", h)
+        for k in ("health", "dist", "debt", "coll", "ltv", "liqltv"):
+            self.assertIn(f"data-k='{k}'", h)
+        self.assertIn(f"data-res='{self.snap['reserves'][0]['reserve']}'", h)
+        self.assertEqual(set(self.snap["live"]["obligations"]),
+                         {x["obligation"] for x in self.snap["top_loans"] + self.snap["biggest_near_line"]})
+        s = {k: v for k, v in self.snap.items() if k != "live"}
+        self.assertNotIn("How live mode works", render(s))
+
     def test_sparse_snapshots(self):
         for snap in ({}, {"schema": "kamino-health/1"},
                      {"totals": {"loans": 3}, "bands": [{"label": "0-1%"}], "within": [{"within_pct": 5}],
@@ -45,7 +62,8 @@ class R(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             write_site(d, self.snap, 900, "https://example.org/x/")
             for p in ("index.html", "404.html", "snapshot.json", "data/latest.json", "robots.txt", "sitemap.xml",
-                      "site.webmanifest", "favicon.svg", "assets/app.css", "assets/app.js", "assets/og.png"):
+                      "site.webmanifest", "favicon.svg", "assets/app.css", "assets/app.js", "assets/health.js",
+                      "assets/og.png"):
                 self.assertTrue(os.path.exists(os.path.join(d, p)), p)
             with open(os.path.join(d, "data", "latest.json"), encoding="utf-8") as f:
                 self.assertEqual(json.load(f)["schema"], self.snap["schema"])

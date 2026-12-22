@@ -32,8 +32,13 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install zstandard
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
       - name: Offline tests
         run: python -m unittest discover -s tests
+      - name: JS/Python parity (live mode health math, fails on drift > 1e-6)
+        run: node --test tests/test_health_js.mjs
       - name: Snapshot (Main market)
         env:
           KAMINO_RPC_URL: ${{ secrets.KAMINO_RPC_URL }}

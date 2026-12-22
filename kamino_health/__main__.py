@@ -20,7 +20,7 @@ from .render_html import render as render_html
 from .render_text import render as render_text
 from .rpc import Rpc, safe_host
 from .site import write_site
-from .snapshot import build
+from .snapshot import LIVE_RPC, build
 
 PUBLIC_RPC = "https://api.mainnet-beta.solana.com"
 log = logging.getLogger("kamino_health")
@@ -48,6 +48,8 @@ def config() -> dict:
         "out_dir": os.getenv("KH_OUT_DIR", "data"),
         "min_debt": float(os.getenv("KH_MIN_DEBT_USD", "10")),
         "big_loan": float(os.getenv("KH_BIG_LOAN_USD", "1000")),
+        # browser live mode: a CORS-enabled RPC without an API key (it is published in the page); "off" disables it
+        "live_rpc": None if os.getenv("KH_LIVE_RPC", "").lower() == "off" else (os.getenv("KH_LIVE_RPC") or LIVE_RPC),
     }
 
 
@@ -66,7 +68,7 @@ def run_once(cfg: dict, refresh_s: int | None, quiet: bool = False) -> dict:
         log.info("using RPC host %s", safe_host(cfg["rpc_url"]))
     st = MarketState(rpc, cfg["market"])
     st.load()
-    snap = build(st, cfg["label"], cfg["min_debt"], cfg["big_loan"])
+    snap = build(st, cfg["label"], cfg["min_debt"], cfg["big_loan"], live_rpc=cfg["live_rpc"])
     write_site(cfg["out_dir"], snap, refresh_s)
     if not quiet:
         print(render_text(snap))

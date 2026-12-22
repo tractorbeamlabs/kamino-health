@@ -356,3 +356,14 @@ pre.code{margin:12px 0 0;background:#0f1b2d;color:#dbe7f6;border-radius:10px;pad
 @media (max-width:340px){.brand b{font-size:14px}}
 @media print{.beam,.top,.notice,.tabs,.filters,.tt{display:none!important}.card,.kpi{box-shadow:none;break-inside:avoid}body{background:#fff}}
 @media (forced-colors:active){.seg,.key,.dot{forced-color-adjust:none}}
+
+/* ---------- live mode (app.js): changed values flash briefly; notes say what is live and what is snapshot */
+td.flash{animation:khflash 1.6s ease-out}
+@keyframes khflash{0%{background:color-mix(in srgb,var(--s1) 24%,transparent)}100%{background:transparent}}
+.live-note{margin:0 0 10px;font-size:12.5px;color:var(--text-2)}
+.live-note .asof{display:inline-block;font-weight:600;color:var(--text);background:var(--card);border:1px solid var(--line);
+  border-radius:999px;padding:1px 9px;margin-right:2px}
+.live-status{margin:8px 0 0;font-size:12.5px;color:var(--text-2)}
+.live-status b{color:var(--good-ink);font-weight:650}
+.live-status.paused b{color:var(--warn-ink)}
+.live-how{margin-top:12px}

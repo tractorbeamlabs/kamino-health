@@ -1,8 +1,8 @@
 {
  "schema": "kamino-health/1",
- "generated_at": "2026-12-21T19:54:32Z",
- "ts": 1797882872,
- "slot": 484324470,
+ "generated_at": "2026-12-22T10:44:52Z",
+ "ts": 1797936293,
+ "slot": 484571262,
  "market": {
   "address": "7u3HeHxYDLhnCoErrtycNokbQYbWGzLs6JSDqGAv5PfF",
   "label": "Main",
@@ -15,10 +15,10 @@
   "distance": "1 - health; health = borrow-factor-adjusted debt / liquidation-threshold-weighted collateral"
  },
  "totals": {
-  "loans": 20634,
-  "loans_below_min_debt": 29421,
-  "debt_usd": 247227447.4,
-  "collateral_usd": 405462538.91,
+  "loans": 20647,
+  "loans_below_min_debt": 29405,
+  "debt_usd": 249452172.35,
+  "collateral_usd": 409111632.59,
   "liquidatable_now": {
    "loans": 0,
    "debt_usd": 0
@@ -42,79 +42,79 @@
    "label": "0-1%",
    "min_distance": 0.0,
    "max_distance": 0.01,
-   "loans": 54,
-   "debt_usd": 23148.0,
-   "collateral_usd": 25790.97
+   "loans": 53,
+   "debt_usd": 20014.74,
+   "collateral_usd": 22250.79
   },
   {
    "label": "1-2%",
    "min_distance": 0.01,
    "max_distance": 0.02,
-   "loans": 91,
-   "debt_usd": 57625.73,
-   "collateral_usd": 65697.22
+   "loans": 88,
+   "debt_usd": 48785.36,
+   "collateral_usd": 55555.97
   },
   {
    "label": "2-5%",
    "min_distance": 0.02,
    "max_distance": 0.05,
-   "loans": 701,
-   "debt_usd": 69946923.41,
-   "collateral_usd": 79829635.14
+   "loans": 679,
+   "debt_usd": 70212103.99,
+   "collateral_usd": 80080742.88
   },
   {
    "label": "5-10%",
    "min_distance": 0.05,
    "max_distance": 0.1,
-   "loans": 3815,
-   "debt_usd": 58565499.37,
-   "collateral_usd": 69725006.02
+   "loans": 2887,
+   "debt_usd": 55857182.86,
+   "collateral_usd": 65914824.72
   },
   {
    "label": "10-20%",
    "min_distance": 0.1,
    "max_distance": 0.2,
-   "loans": 4247,
-   "debt_usd": 19510948.74,
-   "collateral_usd": 27373341.17
+   "loans": 5107,
+   "debt_usd": 22253076.62,
+   "collateral_usd": 31227940.34
   },
   {
    "label": "over 20%",
    "min_distance": 0.2,
    "max_distance": null,
-   "loans": 11726,
-   "debt_usd": 99123302.15,
-   "collateral_usd": 228443068.38
+   "loans": 11833,
+   "debt_usd": 101061008.77,
+   "collateral_usd": 231810317.9
   }
  ],
  "within": [
   {
    "within_pct": 1,
-   "loans": 54,
-   "debt_usd": 23148.0,
-   "correlated_debt_usd": 23148.0,
-   "collateral_usd": 25790.97
+   "loans": 53,
+   "debt_usd": 20014.74,
+   "correlated_debt_usd": 20014.74,
+   "collateral_usd": 22250.79
   },
   {
    "within_pct": 2,
-   "loans": 145,
-   "debt_usd": 80773.74,
-   "correlated_debt_usd": 80773.74,
-   "collateral_usd": 91488.19
+   "loans": 141,
+   "debt_usd": 68800.09,
+   "correlated_debt_usd": 68800.09,
+   "collateral_usd": 77806.76
   },
   {
    "within_pct": 5,
-   "loans": 846,
-   "debt_usd": 70027697.14,
-   "correlated_debt_usd": 69057154.27,
-   "collateral_usd": 79921123.33
+   "loans": 820,
+   "debt_usd": 70280904.09,
+   "correlated_debt_usd": 69600222.87,
+   "collateral_usd": 80158549.63
   },
   {
    "within_pct": 10,
-   "loans": 4661,
-   "debt_usd": 128593196.51,
-   "correlated_debt_usd": 119601118.75,
-   "collateral_usd": 149646129.35
+   "loans": 3707,
+   "debt_usd": 126138086.95,
+   "correlated_debt_usd": 120582216.06,
+   "collateral_usd": 146073374.35
   }
  ],
  "by_pair": [
@@ -123,230 +123,230 @@
    "debt": "SOL",
    "correlated": true,
    "loans": 23,
-   "debt_usd": 63870203.73,
+   "debt_usd": 64404208.86,
    "liquidatable_usd": 0.0,
    "within_2pct_usd": 0.0,
-   "within_5pct_usd": 36044848.98,
-   "within_10pct_usd": 63860757.62
+   "within_5pct_usd": 36346212.26,
+   "within_10pct_usd": 64394683.77
   },
   {
    "collateral": "JITOSOL",
    "debt": "SOL",
    "correlated": true,
-   "loans": 979,
-   "debt_usd": 31435139.08,
+   "loans": 980,
+   "debt_usd": 31697963.39,
    "liquidatable_usd": 0.0,
    "within_2pct_usd": 0.0,
-   "within_5pct_usd": 29030096.0,
-   "within_10pct_usd": 29969086.31
+   "within_5pct_usd": 29272810.43,
+   "within_10pct_usd": 30219651.44
   },
   {
    "collateral": "dfdvSOL",
    "debt": "SOL",
    "correlated": true,
    "loans": 2,
-   "debt_usd": 12278900.34,
+   "debt_usd": 12381561.61,
    "liquidatable_usd": 0.0,
    "within_2pct_usd": 0.0,
    "within_5pct_usd": 0.0,
-   "within_10pct_usd": 12278900.34
+   "within_10pct_usd": 12381561.61
   },
   {
    "collateral": "bSOL",
    "debt": "SOL",
    "correlated": true,
-   "loans": 892,
-   "debt_usd": 3597518.75,
+   "loans": 895,
+   "debt_usd": 3627626.36,
    "liquidatable_usd": 0.0,
    "within_2pct_usd": 0.0,
-   "within_5pct_usd": 2463707.91,
-   "within_10pct_usd": 2997164.04
-  },
-  {
-   "collateral": "SOL",
-   "debt": "USDC",
-   "correlated": false,
-   "loans": 5112,
-   "debt_usd": 37647985.56,
-   "liquidatable_usd": 0.0,
-   "within_2pct_usd": 0.0,
-   "within_5pct_usd": 12305.81,
-   "within_10pct_usd": 2851553.74
+   "within_5pct_usd": 2484306.45,
+   "within_10pct_usd": 3022211.74
   },
   {
    "collateral": "bonkSOL",
    "debt": "SOL",
    "correlated": true,
    "loans": 23,
-   "debt_usd": 2809661.51,
+   "debt_usd": 2833152.49,
    "liquidatable_usd": 0.0,
    "within_2pct_usd": 0.0,
-   "within_5pct_usd": 182.82,
-   "within_10pct_usd": 2801589.83
+   "within_5pct_usd": 184.35,
+   "within_10pct_usd": 2825013.32
+  },
+  {
+   "collateral": "SOL",
+   "debt": "USDC",
+   "correlated": false,
+   "loans": 5110,
+   "debt_usd": 37547865.89,
+   "liquidatable_usd": 0.0,
+   "within_2pct_usd": 0.0,
+   "within_5pct_usd": 7518.66,
+   "within_10pct_usd": 2590544.83
   },
   {
    "collateral": "vSOL",
    "debt": "SOL",
    "correlated": true,
-   "loans": 152,
-   "debt_usd": 5661724.32,
+   "loans": 153,
+   "debt_usd": 5709070.85,
    "liquidatable_usd": 0.0,
    "within_2pct_usd": 0.0,
-   "within_5pct_usd": 879963.84,
-   "within_10pct_usd": 1766903.57
+   "within_5pct_usd": 887437.35,
+   "within_10pct_usd": 1781676.28
   },
   {
    "collateral": "USDS",
    "debt": "USDC",
    "correlated": true,
    "loans": 23,
-   "debt_usd": 1522478.91,
+   "debt_usd": 1522680.55,
    "liquidatable_usd": 0.0,
-   "within_2pct_usd": 4392.02,
-   "within_5pct_usd": 4566.76,
-   "within_10pct_usd": 1493602.64
+   "within_2pct_usd": 2323.66,
+   "within_5pct_usd": 4567.37,
+   "within_10pct_usd": 1493800.36
   },
   {
    "collateral": "JupSOL",
    "debt": "SOL",
    "correlated": true,
    "loans": 511,
-   "debt_usd": 4156734.39,
+   "debt_usd": 4191484.61,
    "liquidatable_usd": 0.0,
    "within_2pct_usd": 0.0,
-   "within_5pct_usd": 194482.81,
-   "within_10pct_usd": 1270907.57
-  },
-  {
-   "collateral": "cbBTC",
-   "debt": "USDC",
-   "correlated": false,
-   "loans": 757,
-   "debt_usd": 8252816.77,
-   "liquidatable_usd": 0.0,
-   "within_2pct_usd": 0.0,
-   "within_5pct_usd": 14315.22,
-   "within_10pct_usd": 1262675.78
-  },
-  {
-   "collateral": "SOL",
-   "debt": "USDG",
-   "correlated": false,
-   "loans": 531,
-   "debt_usd": 5101742.72,
-   "liquidatable_usd": 0.0,
-   "within_2pct_usd": 0.0,
-   "within_5pct_usd": 644339.99,
-   "within_10pct_usd": 1007069.86
+   "within_5pct_usd": 196108.84,
+   "within_10pct_usd": 1281533.36
   },
   {
    "collateral": "lanternSOL",
    "debt": "SOL",
    "correlated": true,
    "loans": 64,
-   "debt_usd": 1025697.19,
+   "debt_usd": 1034272.83,
    "liquidatable_usd": 0.0,
    "within_2pct_usd": 0.0,
    "within_5pct_usd": 0.0,
-   "within_10pct_usd": 917510.48
+   "within_10pct_usd": 925181.59
   },
   {
-   "collateral": "xBTC",
-   "debt": "USDC",
+   "collateral": "SOL",
+   "debt": "USDG",
    "correlated": false,
-   "loans": 26,
-   "debt_usd": 1094543.51,
+   "loans": 531,
+   "debt_usd": 5117650.22,
    "liquidatable_usd": 0.0,
    "within_2pct_usd": 0.0,
-   "within_5pct_usd": 0.0,
-   "within_10pct_usd": 916154.27
+   "within_5pct_usd": 641200.99,
+   "within_10pct_usd": 885089.59
   },
   {
    "collateral": "jSOL",
    "debt": "SOL",
    "correlated": true,
    "loans": 39,
-   "debt_usd": 1611768.88,
+   "debt_usd": 1625244.53,
    "liquidatable_usd": 0.0,
    "within_2pct_usd": 0.0,
-   "within_5pct_usd": 1838.38,
-   "within_10pct_usd": 685354.1
+   "within_5pct_usd": 1853.75,
+   "within_10pct_usd": 691084.2
   },
   {
    "collateral": "JLP",
    "debt": "PYUSD",
    "correlated": false,
    "loans": 1,
-   "debt_usd": 578011.47,
+   "debt_usd": 578139.52,
    "liquidatable_usd": 0.0,
    "within_2pct_usd": 0.0,
    "within_5pct_usd": 0.0,
-   "within_10pct_usd": 578011.47
+   "within_10pct_usd": 578139.52
+  },
+  {
+   "collateral": "MSOL",
+   "debt": "SOL",
+   "correlated": true,
+   "loans": 757,
+   "debt_usd": 1666990.33,
+   "liquidatable_usd": 0.0,
+   "within_2pct_usd": 0.0,
+   "within_5pct_usd": 16.24,
+   "within_10pct_usd": 330225.25
   },
   {
    "collateral": "JITOSOL",
    "debt": "USDC",
    "correlated": false,
    "loans": 400,
-   "debt_usd": 6900951.8,
+   "debt_usd": 6908623.76,
    "liquidatable_usd": 0.0,
    "within_2pct_usd": 0.0,
    "within_5pct_usd": 0.0,
-   "within_10pct_usd": 442819.01
+   "within_10pct_usd": 299922.12
   },
   {
-   "collateral": "cbBTC",
-   "debt": "USDG",
-   "correlated": false,
-   "loans": 333,
-   "debt_usd": 2978790.2,
+   "collateral": "USDT",
+   "debt": "USDC",
+   "correlated": true,
+   "loans": 1253,
+   "debt_usd": 608909.23,
    "liquidatable_usd": 0.0,
-   "within_2pct_usd": 0.0,
-   "within_5pct_usd": 0.0,
-   "within_10pct_usd": 404260.3
+   "within_2pct_usd": 30484.49,
+   "within_5pct_usd": 147915.94,
+   "within_10pct_usd": 270816.05
   },
   {
-   "collateral": "MSOL",
+   "collateral": "USDC",
+   "debt": "USDT",
+   "correlated": true,
+   "loans": 1012,
+   "debt_usd": 464309.5,
+   "liquidatable_usd": 0.0,
+   "within_2pct_usd": 14376.68,
+   "within_5pct_usd": 43948.56,
+   "within_10pct_usd": 208679.15
+  },
+  {
+   "collateral": "picoSOL",
    "debt": "SOL",
    "correlated": true,
-   "loans": 754,
-   "debt_usd": 1652150.71,
+   "loans": 100,
+   "debt_usd": 225633.14,
    "liquidatable_usd": 0.0,
    "within_2pct_usd": 0.0,
-   "within_5pct_usd": 16.11,
-   "within_10pct_usd": 327487.2
-  },
-  {
-   "collateral": "SOL",
-   "debt": "USDT",
-   "correlated": false,
-   "loans": 906,
-   "debt_usd": 2514838.54,
-   "liquidatable_usd": 0.0,
-   "within_2pct_usd": 0.0,
-   "within_5pct_usd": 10623.35,
-   "within_10pct_usd": 296248.3
+   "within_5pct_usd": 389.99,
+   "within_10pct_usd": 203038.49
   },
   {
    "collateral": "SOL",
    "debt": "PYUSD",
    "correlated": false,
-   "loans": 381,
-   "debt_usd": 10694496.12,
+   "loans": 380,
+   "debt_usd": 10676279.13,
    "liquidatable_usd": 0.0,
    "within_2pct_usd": 0.0,
    "within_5pct_usd": 0.0,
-   "within_10pct_usd": 279077.11
+   "within_10pct_usd": 198108.78
+  },
+  {
+   "collateral": "xBTC",
+   "debt": "PYUSD",
+   "correlated": false,
+   "loans": 12,
+   "debt_usd": 386338.0,
+   "liquidatable_usd": 0.0,
+   "within_2pct_usd": 0.0,
+   "within_5pct_usd": 0.0,
+   "within_10pct_usd": 197650.35
   }
  ],
  "top_loans": [
   {
    "obligation": "2oVwvViCa4gZTVC95K95fUHLMBnLaWiUXVPwor7gqXAs",
-   "health": 0.99795,
-   "distance_pct": 0.205,
-   "debt_usd": 3784.56,
-   "collateral_usd": 4122.09,
-   "ltv": 0.9181,
+   "health": 0.9982,
+   "distance_pct": 0.18,
+   "debt_usd": 3785.06,
+   "collateral_usd": 4121.61,
+   "ltv": 0.9183,
    "liquidation_ltv": 0.92,
    "collateral_assets": [
     "USDT"
@@ -359,11 +359,11 @@
   },
   {
    "obligation": "3XDamr56MdQGjLXVAwpaB13uxjz5B3gEgxPTeZGFpqqb",
-   "health": 0.99578,
-   "distance_pct": 0.422,
-   "debt_usd": 2323.35,
-   "collateral_usd": 2592.45,
-   "ltv": 0.8962,
+   "health": 0.99584,
+   "distance_pct": 0.416,
+   "debt_usd": 2323.66,
+   "collateral_usd": 2592.63,
+   "ltv": 0.8963,
    "liquidation_ltv": 0.9,
    "collateral_assets": [
     "USDS",
@@ -377,11 +377,11 @@
   },
   {
    "obligation": "4k87ephDLGTkDBNWbSff9Ex7R9skyAiSRv5pPvppHFy6",
-   "health": 0.99472,
-   "distance_pct": 0.528,
-   "debt_usd": 1017.4,
-   "collateral_usd": 1142.16,
-   "ltv": 0.8908,
+   "health": 0.99466,
+   "distance_pct": 0.534,
+   "debt_usd": 1017.53,
+   "collateral_usd": 1142.42,
+   "ltv": 0.8907,
    "liquidation_ltv": 0.8955,
    "collateral_assets": [
     "USDT",
@@ -396,11 +396,11 @@
   },
   {
    "obligation": "jvXbK8RBMjfjas6dEbgQE92ciS3oJHAzqphAismkQeM",
-   "health": 0.99357,
-   "distance_pct": 0.643,
-   "debt_usd": 5886.18,
-   "collateral_usd": 6619.15,
-   "ltv": 0.8893,
+   "health": 0.99304,
+   "distance_pct": 0.696,
+   "debt_usd": 5884.83,
+   "collateral_usd": 6621.45,
+   "ltv": 0.8888,
    "liquidation_ltv": 0.895,
    "collateral_assets": [
     "USDC",
@@ -414,11 +414,11 @@
   },
   {
    "obligation": "D5CvS86ZPL15xamHH2zVH1ZPv6kYSAUdGHgnfhookRUY",
-   "health": 0.99312,
-   "distance_pct": 0.688,
-   "debt_usd": 1366.39,
-   "collateral_usd": 1536.57,
-   "ltv": 0.8892,
+   "health": 0.99303,
+   "distance_pct": 0.697,
+   "debt_usd": 1366.57,
+   "collateral_usd": 1536.99,
+   "ltv": 0.8891,
    "liquidation_ltv": 0.8954,
    "collateral_assets": [
     "USDT",
@@ -432,11 +432,11 @@
   },
   {
    "obligation": "EUuGahAXhH6KZVEPd6qNzaHrdepH85YWngoE3aaWwz6Y",
-   "health": 0.99304,
-   "distance_pct": 0.696,
-   "debt_usd": 1283.55,
-   "collateral_usd": 1436.16,
-   "ltv": 0.8937,
+   "health": 0.99271,
+   "distance_pct": 0.729,
+   "debt_usd": 1283.26,
+   "collateral_usd": 1436.32,
+   "ltv": 0.8934,
    "liquidation_ltv": 0.9,
    "collateral_assets": [
     "USDC"
@@ -448,32 +448,13 @@
    "correlated": true
   },
   {
-   "obligation": "3JP1fjiFhm17WRzssYmxYKpNFg4744KNvzn2Kcw9MTF9",
-   "health": 0.99005,
-   "distance_pct": 0.995,
-   "debt_usd": 3133.27,
-   "collateral_usd": 3543.23,
-   "ltv": 0.8843,
-   "liquidation_ltv": 0.8932,
-   "collateral_assets": [
-    "PYUSD",
-    "SOL"
-   ],
-   "debt_assets": [
-    "USDT",
-    "USDC"
-   ],
-   "elevation_group": 0,
-   "correlated": true
-  },
-  {
    "obligation": "ECpwbjypedKQaVvoKYqasromEWMRFQ6jw2MpftaiNyJc",
-   "health": 0.9892,
-   "distance_pct": 1.08,
-   "debt_usd": 2334.88,
-   "collateral_usd": 2635.96,
+   "health": 0.98927,
+   "distance_pct": 1.073,
+   "debt_usd": 2335.19,
+   "collateral_usd": 2636.24,
    "ltv": 0.8858,
-   "liquidation_ltv": 0.8955,
+   "liquidation_ltv": 0.8954,
    "collateral_assets": [
     "USDT",
     "MSOL",
@@ -486,13 +467,32 @@
    "correlated": true
   },
   {
+   "obligation": "3JP1fjiFhm17WRzssYmxYKpNFg4744KNvzn2Kcw9MTF9",
+   "health": 0.98925,
+   "distance_pct": 1.075,
+   "debt_usd": 3133.05,
+   "collateral_usd": 3546.04,
+   "ltv": 0.8835,
+   "liquidation_ltv": 0.8931,
+   "collateral_assets": [
+    "PYUSD",
+    "SOL"
+   ],
+   "debt_assets": [
+    "USDT",
+    "USDC"
+   ],
+   "elevation_group": 0,
+   "correlated": true
+  },
+  {
    "obligation": "4f7htjEY2iYGefU7TbkGFFMzWtyduEdJG5bXbqeJTuPy",
-   "health": 0.98914,
-   "distance_pct": 1.086,
-   "debt_usd": 8027.95,
-   "collateral_usd": 9059.39,
-   "ltv": 0.8861,
-   "liquidation_ltv": 0.8959,
+   "health": 0.98874,
+   "distance_pct": 1.126,
+   "debt_usd": 8028.01,
+   "collateral_usd": 9063.46,
+   "ltv": 0.8858,
+   "liquidation_ltv": 0.8958,
    "collateral_assets": [
     "USDC",
     "SOL"
@@ -507,12 +507,12 @@
   },
   {
    "obligation": "8xwViRSGPHYMH6HZAKcVRvpwjuMZR7NhApfH77Z1PoH4",
-   "health": 0.98572,
-   "distance_pct": 1.428,
-   "debt_usd": 2069.87,
-   "collateral_usd": 2355.93,
-   "ltv": 0.8786,
-   "liquidation_ltv": 0.8913,
+   "health": 0.98499,
+   "distance_pct": 1.501,
+   "debt_usd": 2070.15,
+   "collateral_usd": 2358.16,
+   "ltv": 0.8779,
+   "liquidation_ltv": 0.8912,
    "collateral_assets": [
     "PYUSD",
     "SOL"
@@ -524,12 +524,29 @@
    "correlated": true
   },
   {
+   "obligation": "AjH5ep9gEfWtWmKWEb3XYCmuZ8uyF5FUfyyc7zYE9NTh",
+   "health": 0.98207,
+   "distance_pct": 1.793,
+   "debt_usd": 2212.48,
+   "collateral_usd": 2503.18,
+   "ltv": 0.8839,
+   "liquidation_ltv": 0.9,
+   "collateral_assets": [
+    "USDT"
+   ],
+   "debt_assets": [
+    "USDC"
+   ],
+   "elevation_group": 0,
+   "correlated": true
+  },
+  {
    "obligation": "C7kc2q38xcxXXXC1sTNJ7QcYfRCFEH8UXkXZMvwcesU5",
-   "health": 0.98241,
-   "distance_pct": 1.759,
-   "debt_usd": 12954.97,
-   "collateral_usd": 14851.02,
-   "ltv": 0.8723,
+   "health": 0.98174,
+   "distance_pct": 1.826,
+   "debt_usd": 12953.69,
+   "collateral_usd": 14860.81,
+   "ltv": 0.8717,
    "liquidation_ltv": 0.8905,
    "collateral_assets": [
     "USDC",
@@ -544,48 +561,12 @@
    "correlated": true
   },
   {
-   "obligation": "AjH5ep9gEfWtWmKWEb3XYCmuZ8uyF5FUfyyc7zYE9NTh",
-   "health": 0.98183,
-   "distance_pct": 1.817,
-   "debt_usd": 2212.18,
-   "collateral_usd": 2503.48,
-   "ltv": 0.8836,
-   "liquidation_ltv": 0.9,
-   "collateral_assets": [
-    "USDT"
-   ],
-   "debt_assets": [
-    "USDC"
-   ],
-   "elevation_group": 0,
-   "correlated": true
-  },
-  {
-   "obligation": "BK7qEPfTMZJfN45QqQVA4eJA7N9CVZaNSeV68bazT2Gu",
-   "health": 0.9813,
-   "distance_pct": 1.87,
-   "debt_usd": 4611.49,
-   "collateral_usd": 5321.33,
-   "ltv": 0.8666,
-   "liquidation_ltv": 0.8831,
-   "collateral_assets": [
-    "USDC",
-    "xBTC",
-    "SOL"
-   ],
-   "debt_assets": [
-    "USDG"
-   ],
-   "elevation_group": 0,
-   "correlated": true
-  },
-  {
    "obligation": "Fcm42h1sMDqZ2af94fKtTfEPhKcwmNHYXythraKSK4zb",
-   "health": 0.98089,
-   "distance_pct": 1.911,
-   "debt_usd": 2840.33,
-   "collateral_usd": 3217.4,
-   "ltv": 0.8828,
+   "health": 0.98114,
+   "distance_pct": 1.886,
+   "debt_usd": 2840.71,
+   "collateral_usd": 3217.03,
+   "ltv": 0.883,
    "liquidation_ltv": 0.9,
    "collateral_assets": [
     "USDT"
@@ -598,11 +579,11 @@
   },
   {
    "obligation": "8R1reTTWcvhQuj6vPvdvkKw6tmvaHVMfHyYmq1p9hQ1r",
-   "health": 0.98047,
-   "distance_pct": 1.953,
-   "debt_usd": 1315.44,
-   "collateral_usd": 1490.72,
-   "ltv": 0.8824,
+   "health": 0.98071,
+   "distance_pct": 1.929,
+   "debt_usd": 1315.62,
+   "collateral_usd": 1490.55,
+   "ltv": 0.8826,
    "liquidation_ltv": 0.9,
    "collateral_assets": [
     "USDT"
@@ -614,16 +595,31 @@
    "correlated": true
   },
   {
-   "obligation": "3C6CaTCJquGUSYo2NKz2Kfe6R4TywhVcXSyxdktEkJsQ",
-   "health": 0.98018,
-   "distance_pct": 1.982,
-   "debt_usd": 1274.25,
-   "collateral_usd": 1478.96,
-   "ltv": 0.8616,
-   "liquidation_ltv": 0.879,
+   "obligation": "8NB4yaRrf5jD5RGeXgr2AwUJuJsrJccmyYFB1EED1337",
+   "health": 0.98035,
+   "distance_pct": 1.965,
+   "debt_usd": 1203.87,
+   "collateral_usd": 1364.44,
+   "ltv": 0.8823,
+   "liquidation_ltv": 0.9,
    "collateral_assets": [
-    "USDC",
-    "SOL",
+    "USDT"
+   ],
+   "debt_assets": [
+    "USDC"
+   ],
+   "elevation_group": 0,
+   "correlated": true
+  },
+  {
+   "obligation": "7hD3qn1P5aqThcdDUtKXcN4R3ZSVRHLY5LBtEiGmbTQg",
+   "health": 0.97996,
+   "distance_pct": 2.004,
+   "debt_usd": 1340.03,
+   "collateral_usd": 1519.36,
+   "ltv": 0.882,
+   "liquidation_ltv": 0.9,
+   "collateral_assets": [
     "USDT"
    ],
    "debt_assets": [
@@ -634,11 +630,11 @@
   },
   {
    "obligation": "4jDTneL4J5XxEDrYjHm7bgo6EWdufuPkAX2VVuWTm3cv",
-   "health": 0.98014,
-   "distance_pct": 1.986,
-   "debt_usd": 3281.58,
-   "collateral_usd": 3639.2,
-   "ltv": 0.9017,
+   "health": 0.97995,
+   "distance_pct": 2.005,
+   "debt_usd": 3281.29,
+   "collateral_usd": 3639.59,
+   "ltv": 0.9016,
    "liquidation_ltv": 0.92,
    "collateral_assets": [
     "USDC"
@@ -650,102 +646,12 @@
    "correlated": true
   },
   {
-   "obligation": "8NB4yaRrf5jD5RGeXgr2AwUJuJsrJccmyYFB1EED1337",
-   "health": 0.98011,
-   "distance_pct": 1.989,
-   "debt_usd": 1203.71,
-   "collateral_usd": 1364.6,
-   "ltv": 0.8821,
-   "liquidation_ltv": 0.9,
-   "collateral_assets": [
-    "USDT"
-   ],
-   "debt_assets": [
-    "USDC"
-   ],
-   "elevation_group": 0,
-   "correlated": true
-  },
-  {
-   "obligation": "Fac99uLDCH7Lzp9GxdQZ5kEaaYcxMaMsb9hoGU5Rhfcy",
-   "health": 0.98006,
-   "distance_pct": 1.994,
-   "debt_usd": 2068.67,
-   "collateral_usd": 2402.38,
-   "ltv": 0.8611,
-   "liquidation_ltv": 0.8786,
-   "collateral_assets": [
-    "USDS",
-    "cbBTC",
-    "USDG",
-    "SOL"
-   ],
-   "debt_assets": [
-    "USDC"
-   ],
-   "elevation_group": 0,
-   "correlated": true
-  },
-  {
-   "obligation": "78yHxvdqfXh8ngr4PAKvwjFUfE2AKh4pHhBhHFnsYXG4",
-   "health": 0.97996,
-   "distance_pct": 2.004,
-   "debt_usd": 1004.89,
-   "collateral_usd": 1280.98,
-   "ltv": 0.7845,
-   "liquidation_ltv": 0.8005,
-   "collateral_assets": [
-    "ETH",
-    "USDC"
-   ],
-   "debt_assets": [
-    "USDC"
-   ],
-   "elevation_group": 0,
-   "correlated": false
-  },
-  {
-   "obligation": "8VriC4GiZk8hrCnpubok2sBofdT4NTBnFkNzPN4dDPbL",
-   "health": 0.97972,
-   "distance_pct": 2.028,
-   "debt_usd": 10387.23,
-   "collateral_usd": 11959.52,
-   "ltv": 0.8685,
-   "liquidation_ltv": 0.8865,
-   "collateral_assets": [
-    "PYUSD",
-    "SOL"
-   ],
-   "debt_assets": [
-    "USDC"
-   ],
-   "elevation_group": 0,
-   "correlated": true
-  },
-  {
-   "obligation": "7hD3qn1P5aqThcdDUtKXcN4R3ZSVRHLY5LBtEiGmbTQg",
-   "health": 0.97972,
-   "distance_pct": 2.028,
-   "debt_usd": 1339.85,
-   "collateral_usd": 1519.54,
-   "ltv": 0.8817,
-   "liquidation_ltv": 0.9,
-   "collateral_assets": [
-    "USDT"
-   ],
-   "debt_assets": [
-    "USDC"
-   ],
-   "elevation_group": 0,
-   "correlated": true
-  },
-  {
    "obligation": "6atu9aqHVJ6Gy7uxyD8CRPtAwEiNzrtKkdFMQsNyFeQt",
-   "health": 0.9791,
-   "distance_pct": 2.09,
-   "debt_usd": 1541.5,
-   "collateral_usd": 1749.34,
-   "ltv": 0.8812,
+   "health": 0.97935,
+   "distance_pct": 2.065,
+   "debt_usd": 1541.71,
+   "collateral_usd": 1749.14,
+   "ltv": 0.8814,
    "liquidation_ltv": 0.9,
    "collateral_assets": [
     "USDT"
@@ -758,11 +664,11 @@
   },
   {
    "obligation": "2ThkZrrjeWJUHkTRkopwjQqhwBtggho3KFDQANVjYi24",
-   "health": 0.97908,
-   "distance_pct": 2.092,
-   "debt_usd": 1129.18,
-   "collateral_usd": 1281.45,
-   "ltv": 0.8812,
+   "health": 0.97933,
+   "distance_pct": 2.067,
+   "debt_usd": 1129.33,
+   "collateral_usd": 1281.3,
+   "ltv": 0.8814,
    "liquidation_ltv": 0.9,
    "collateral_assets": [
     "USDT"
@@ -774,12 +680,102 @@
    "correlated": true
   },
   {
+   "obligation": "BK7qEPfTMZJfN45QqQVA4eJA7N9CVZaNSeV68bazT2Gu",
+   "health": 0.97932,
+   "distance_pct": 2.068,
+   "debt_usd": 4611.8,
+   "collateral_usd": 5333.53,
+   "ltv": 0.8647,
+   "liquidation_ltv": 0.8829,
+   "collateral_assets": [
+    "USDC",
+    "xBTC",
+    "SOL"
+   ],
+   "debt_assets": [
+    "USDG"
+   ],
+   "elevation_group": 0,
+   "correlated": true
+  },
+  {
    "obligation": "8WJbrraBT9L91ZtGKqHLqFjd7dRb6jtjv62hGzH56fwv",
-   "health": 0.97877,
-   "distance_pct": 2.123,
-   "debt_usd": 1008.02,
-   "collateral_usd": 1144.32,
+   "health": 0.97902,
+   "distance_pct": 2.098,
+   "debt_usd": 1008.16,
+   "collateral_usd": 1144.18,
+   "ltv": 0.8811,
+   "liquidation_ltv": 0.9,
+   "collateral_assets": [
+    "USDT"
+   ],
+   "debt_assets": [
+    "USDC"
+   ],
+   "elevation_group": 0,
+   "correlated": true
+  },
+  {
+   "obligation": "Ege5QMbZVBBxepZMPtmsjztGy1ng6Qwsw7Zp9nyDHZ6S",
+   "health": 0.97876,
+   "distance_pct": 2.124,
+   "debt_usd": 1336.76,
+   "collateral_usd": 1517.52,
    "ltv": 0.8809,
+   "liquidation_ltv": 0.9,
+   "collateral_assets": [
+    "USDT"
+   ],
+   "debt_assets": [
+    "USDC"
+   ],
+   "elevation_group": 0,
+   "correlated": true
+  },
+  {
+   "obligation": "3C6CaTCJquGUSYo2NKz2Kfe6R4TywhVcXSyxdktEkJsQ",
+   "health": 0.97868,
+   "distance_pct": 2.132,
+   "debt_usd": 1274.42,
+   "collateral_usd": 1481.64,
+   "ltv": 0.8601,
+   "liquidation_ltv": 0.8789,
+   "collateral_assets": [
+    "USDC",
+    "SOL",
+    "USDT"
+   ],
+   "debt_assets": [
+    "USDC"
+   ],
+   "elevation_group": 0,
+   "correlated": true
+  },
+  {
+   "obligation": "8VriC4GiZk8hrCnpubok2sBofdT4NTBnFkNzPN4dDPbL",
+   "health": 0.97865,
+   "distance_pct": 2.135,
+   "debt_usd": 10388.61,
+   "collateral_usd": 11975.48,
+   "ltv": 0.8675,
+   "liquidation_ltv": 0.8864,
+   "collateral_assets": [
+    "PYUSD",
+    "SOL"
+   ],
+   "debt_assets": [
+    "USDC"
+   ],
+   "elevation_group": 0,
+   "correlated": true
+  },
+  {
+   "obligation": "8LrfR5UDVJPUdA5p4cxdtw72BipSJg8mEJyaqmetys6d",
+   "health": 0.97861,
+   "distance_pct": 2.139,
+   "debt_usd": 2665.43,
+   "collateral_usd": 3026.31,
+   "ltv": 0.8808,
    "liquidation_ltv": 0.9,
    "collateral_assets": [
     "USDT"
@@ -794,8 +790,8 @@
  "biggest_near_line": [
   {
    "obligation": "HKnvCBatfDhLmaLxNKfF4mDWGntLmTkgjuEjvqFAm1RN",
-   "distance_pct": 4.648,
-   "debt_usd": 31945389.31,
+   "distance_pct": 4.64,
+   "debt_usd": 32212477.88,
    "collateral_assets": [
     "dSOL"
    ],
@@ -806,8 +802,8 @@
   },
   {
    "obligation": "BBxeN1oTsCq8D5UX758qMSrTWTArFpqrDVmPhGwqFZMA",
-   "distance_pct": 4.371,
-   "debt_usd": 11951107.49,
+   "distance_pct": 4.363,
+   "debt_usd": 12051028.14,
    "collateral_assets": [
     "JITOSOL"
    ],
@@ -818,8 +814,8 @@
   },
   {
    "obligation": "13MXKfEg6izJbfiQ6ZJ513L7cfBPY499oYQ1aqenNHPE",
-   "distance_pct": 4.497,
-   "debt_usd": 11584960.53,
+   "distance_pct": 4.489,
+   "debt_usd": 11681819.91,
    "collateral_assets": [
     "JITOSOL"
    ],
@@ -830,8 +826,8 @@
   },
   {
    "obligation": "FSXJYu296AKxw9X5Ugqj53qyTzrg4pNbDh4qNSeLp4Dh",
-   "distance_pct": 4.427,
-   "debt_usd": 5417731.05,
+   "distance_pct": 4.419,
+   "debt_usd": 5463027.54,
    "collateral_assets": [
     "JITOSOL"
    ],
@@ -842,8 +838,8 @@
   },
   {
    "obligation": "93fpx4BxReEB57qQUWDmvxeYw38w6ExCE3PU5s81NZNB",
-   "distance_pct": 4.723,
-   "debt_usd": 4099459.67,
+   "distance_pct": 4.716,
+   "debt_usd": 4133734.38,
    "collateral_assets": [
     "dSOL",
     "hSOL"
@@ -855,8 +851,8 @@
   },
   {
    "obligation": "M8JBiompwVNo2vMKSe7i37BaTWRYapdQDr5gWzVs52N",
-   "distance_pct": 4.822,
-   "debt_usd": 1034870.82,
+   "distance_pct": 4.814,
+   "debt_usd": 1043523.15,
    "collateral_assets": [
     "bSOL"
    ],
@@ -867,8 +863,8 @@
   },
   {
    "obligation": "4xbbvQfjCaoukcPSpSfg5nngUAmXvFoyA6ycmoTcPQET",
-   "distance_pct": 4.823,
-   "debt_usd": 1034859.76,
+   "distance_pct": 4.815,
+   "debt_usd": 1043512.0,
    "collateral_assets": [
     "bSOL"
    ],
@@ -879,8 +875,8 @@
   },
   {
    "obligation": "3SymjbX5WznJTA7kzWiiSrgtMRogdx7YSSWLk8Eisg6i",
-   "distance_pct": 3.712,
-   "debt_usd": 639933.27,
+   "distance_pct": 4.502,
+   "debt_usd": 639979.78,
    "collateral_assets": [
     "SOL"
    ],
@@ -892,8 +888,8 @@
   },
   {
    "obligation": "GSciwkC2cQ8sT3ajDnqqD26LxoWLCsb9WjLN1nk2ZGQV",
-   "distance_pct": 4.085,
-   "debt_usd": 393876.48,
+   "distance_pct": 4.077,
+   "debt_usd": 397169.6,
    "collateral_assets": [
     "bSOL"
    ],
@@ -904,8 +900,8 @@
   },
   {
    "obligation": "3gM4ZXLRRWCudBwD9rnwEq56csuDfRHJBetCRSYF6RMb",
-   "distance_pct": 4.593,
-   "debt_usd": 372422.63,
+   "distance_pct": 4.585,
+   "debt_usd": 375536.37,
    "collateral_assets": [
     "vSOL"
    ],
@@ -936,52 +932,52 @@
     "rows": [
      {
       "drop_pct": 5,
-      "loans": 10,
-      "debt_usd": 738939.89,
-      "new_loans": 10,
-      "new_debt_usd": 738939.89
+      "loans": 5,
+      "debt_usd": 648522.88,
+      "new_loans": 5,
+      "new_debt_usd": 648522.88
      },
      {
       "drop_pct": 10,
-      "loans": 2308,
-      "debt_usd": 4867616.58,
-      "new_loans": 2308,
-      "new_debt_usd": 4867616.58
+      "loans": 1601,
+      "debt_usd": 4092617.46,
+      "new_loans": 1601,
+      "new_debt_usd": 4092617.46
      },
      {
       "drop_pct": 15,
-      "loans": 3015,
-      "debt_usd": 8204695.35,
-      "new_loans": 3015,
-      "new_debt_usd": 8204695.35
+      "loans": 2919,
+      "debt_usd": 8023045.78,
+      "new_loans": 2919,
+      "new_debt_usd": 8023045.78
      },
      {
       "drop_pct": 20,
-      "loans": 3604,
-      "debt_usd": 11206313.69,
-      "new_loans": 3604,
-      "new_debt_usd": 11206313.69
+      "loans": 3529,
+      "debt_usd": 10723161.93,
+      "new_loans": 3529,
+      "new_debt_usd": 10723161.93
      },
      {
       "drop_pct": 30,
-      "loans": 4705,
-      "debt_usd": 32177398.76,
-      "new_loans": 4705,
-      "new_debt_usd": 32177398.76
+      "loans": 4635,
+      "debt_usd": 31769360.28,
+      "new_loans": 4635,
+      "new_debt_usd": 31769360.28
      },
      {
       "drop_pct": 40,
-      "loans": 5844,
-      "debt_usd": 55561687.33,
-      "new_loans": 5844,
-      "new_debt_usd": 55561687.33
+      "loans": 5780,
+      "debt_usd": 53998657.29,
+      "new_loans": 5780,
+      "new_debt_usd": 53998657.29
      },
      {
       "drop_pct": 50,
-      "loans": 6889,
-      "debt_usd": 67664527.26,
-      "new_loans": 6889,
-      "new_debt_usd": 67664527.26
+      "loans": 6835,
+      "debt_usd": 67311668.44,
+      "new_loans": 6835,
+      "new_debt_usd": 67311668.44
      }
     ]
    },
@@ -993,52 +989,52 @@
     "rows": [
      {
       "drop_pct": 5,
-      "loans": 6,
-      "debt_usd": 30428.83,
-      "new_loans": 6,
-      "new_debt_usd": 30428.83
+      "loans": 3,
+      "debt_usd": 26847.39,
+      "new_loans": 3,
+      "new_debt_usd": 26847.39
      },
      {
       "drop_pct": 10,
-      "loans": 232,
-      "debt_usd": 2519812.57,
-      "new_loans": 232,
-      "new_debt_usd": 2519812.57
+      "loans": 22,
+      "debt_usd": 301692.16,
+      "new_loans": 22,
+      "new_debt_usd": 301692.16
      },
      {
       "drop_pct": 15,
-      "loans": 426,
-      "debt_usd": 3751486.85,
-      "new_loans": 426,
-      "new_debt_usd": 3751486.85
+      "loans": 388,
+      "debt_usd": 3530100.7,
+      "new_loans": 388,
+      "new_debt_usd": 3530100.7
      },
      {
       "drop_pct": 20,
-      "loans": 562,
-      "debt_usd": 5374847.78,
-      "new_loans": 562,
-      "new_debt_usd": 5374847.78
+      "loans": 516,
+      "debt_usd": 5061700.77,
+      "new_loans": 516,
+      "new_debt_usd": 5061700.77
      },
      {
       "drop_pct": 30,
-      "loans": 773,
-      "debt_usd": 8618752.57,
-      "new_loans": 773,
-      "new_debt_usd": 8618752.57
+      "loans": 756,
+      "debt_usd": 8479343.92,
+      "new_loans": 756,
+      "new_debt_usd": 8479343.92
      },
      {
       "drop_pct": 40,
-      "loans": 1011,
-      "debt_usd": 11201486.48,
-      "new_loans": 1011,
-      "new_debt_usd": 11201486.48
+      "loans": 982,
+      "debt_usd": 10783828.84,
+      "new_loans": 982,
+      "new_debt_usd": 10783828.84
      },
      {
       "drop_pct": 50,
-      "loans": 1234,
-      "debt_usd": 13615710.8,
-      "new_loans": 1234,
-      "new_debt_usd": 13615710.8
+      "loans": 1207,
+      "debt_usd": 13362860.28,
+      "new_loans": 1207,
+      "new_debt_usd": 13362860.28
      }
     ]
    },
@@ -1051,51 +1047,51 @@
      {
       "drop_pct": 5,
       "loans": 2,
-      "debt_usd": 1081.86,
+      "debt_usd": 981.5,
       "new_loans": 2,
-      "new_debt_usd": 1081.86
+      "new_debt_usd": 981.5
      },
      {
       "drop_pct": 10,
-      "loans": 4,
-      "debt_usd": 1530.4,
-      "new_loans": 4,
-      "new_debt_usd": 1530.4
+      "loans": 5,
+      "debt_usd": 1544.62,
+      "new_loans": 5,
+      "new_debt_usd": 1544.62
      },
      {
       "drop_pct": 15,
       "loans": 16,
-      "debt_usd": 8353.71,
+      "debt_usd": 8255.26,
       "new_loans": 16,
-      "new_debt_usd": 8353.71
+      "new_debt_usd": 8255.26
      },
      {
       "drop_pct": 20,
       "loans": 45,
-      "debt_usd": 30128.36,
+      "debt_usd": 30032.1,
       "new_loans": 45,
-      "new_debt_usd": 30128.36
+      "new_debt_usd": 30032.1
      },
      {
       "drop_pct": 30,
-      "loans": 62,
-      "debt_usd": 38547.77,
-      "new_loans": 62,
-      "new_debt_usd": 38547.77
+      "loans": 63,
+      "debt_usd": 38479.57,
+      "new_loans": 63,
+      "new_debt_usd": 38479.57
      },
      {
       "drop_pct": 40,
-      "loans": 85,
-      "debt_usd": 310912.65,
-      "new_loans": 85,
-      "new_debt_usd": 310912.65
+      "loans": 83,
+      "debt_usd": 310899.6,
+      "new_loans": 83,
+      "new_debt_usd": 310899.6
      },
      {
       "drop_pct": 50,
-      "loans": 108,
-      "debt_usd": 409486.84,
-      "new_loans": 108,
-      "new_debt_usd": 409486.84
+      "loans": 105,
+      "debt_usd": 386876.74,
+      "new_loans": 105,
+      "new_debt_usd": 386876.74
      }
     ]
    },
@@ -1107,52 +1103,52 @@
     "rows": [
      {
       "drop_pct": 5,
-      "loans": 62,
-      "debt_usd": 68769011.63,
-      "new_loans": 62,
-      "new_debt_usd": 68769011.63
+      "loans": 63,
+      "debt_usd": 69344090.96,
+      "new_loans": 63,
+      "new_debt_usd": 69344090.96
      },
      {
       "drop_pct": 10,
-      "loans": 540,
-      "debt_usd": 117781874.95,
-      "new_loans": 540,
-      "new_debt_usd": 117781874.95
+      "loans": 521,
+      "debt_usd": 118723414.69,
+      "new_loans": 521,
+      "new_debt_usd": 118723414.69
      },
      {
       "drop_pct": 15,
-      "loans": 1580,
-      "debt_usd": 123276012.14,
-      "new_loans": 1580,
-      "new_debt_usd": 123276012.14
+      "loans": 1537,
+      "debt_usd": 124260996.69,
+      "new_loans": 1537,
+      "new_debt_usd": 124260996.69
      },
      {
       "drop_pct": 20,
-      "loans": 2267,
-      "debt_usd": 126292816.36,
-      "new_loans": 2267,
-      "new_debt_usd": 126292816.36
+      "loans": 2247,
+      "debt_usd": 127238000.53,
+      "new_loans": 2247,
+      "new_debt_usd": 127238000.53
      },
      {
       "drop_pct": 30,
-      "loans": 3189,
-      "debt_usd": 133546093.2,
-      "new_loans": 3189,
-      "new_debt_usd": 133546093.2
+      "loans": 3174,
+      "debt_usd": 134612614.79,
+      "new_loans": 3174,
+      "new_debt_usd": 134612614.79
      },
      {
       "drop_pct": 40,
-      "loans": 3785,
-      "debt_usd": 147479231.5,
-      "new_loans": 3785,
-      "new_debt_usd": 147479231.5
+      "loans": 3773,
+      "debt_usd": 147255329.12,
+      "new_loans": 3773,
+      "new_debt_usd": 147255329.12
      },
      {
       "drop_pct": 50,
-      "loans": 4388,
-      "debt_usd": 149331422.36,
-      "new_loans": 4388,
-      "new_debt_usd": 149331422.36
+      "loans": 4376,
+      "debt_usd": 150387889.4,
+      "new_loans": 4376,
+      "new_debt_usd": 150387889.4
      }
     ]
    },
@@ -1167,52 +1163,52 @@
     "rows": [
      {
       "drop_pct": 5,
-      "loans": 20,
-      "debt_usd": 951150.41,
-      "new_loans": 20,
-      "new_debt_usd": 951150.41
+      "loans": 11,
+      "debt_usd": 678686.26,
+      "new_loans": 11,
+      "new_debt_usd": 678686.26
      },
      {
       "drop_pct": 10,
-      "loans": 2683,
-      "debt_usd": 8243770.91,
-      "new_loans": 2683,
-      "new_debt_usd": 8243770.91
+      "loans": 1689,
+      "debt_usd": 4790825.23,
+      "new_loans": 1689,
+      "new_debt_usd": 4790825.23
      },
      {
       "drop_pct": 15,
-      "loans": 3569,
-      "debt_usd": 12607021.47,
-      "new_loans": 3569,
-      "new_debt_usd": 12607021.47
+      "loans": 3456,
+      "debt_usd": 12137016.9,
+      "new_loans": 3456,
+      "new_debt_usd": 12137016.9
      },
      {
       "drop_pct": 20,
-      "loans": 4275,
-      "debt_usd": 17907256.75,
-      "new_loans": 4275,
-      "new_debt_usd": 17907256.75
+      "loans": 4176,
+      "debt_usd": 17105521.46,
+      "new_loans": 4176,
+      "new_debt_usd": 17105521.46
      },
      {
       "drop_pct": 30,
-      "loans": 5627,
-      "debt_usd": 43499436.04,
-      "new_loans": 5627,
-      "new_debt_usd": 43499436.04
+      "loans": 5536,
+      "debt_usd": 42676549.11,
+      "new_loans": 5536,
+      "new_debt_usd": 42676549.11
      },
      {
       "drop_pct": 40,
-      "loans": 7044,
-      "debt_usd": 68754078.12,
-      "new_loans": 7044,
-      "new_debt_usd": 68754078.12
+      "loans": 6975,
+      "debt_usd": 67198010.8,
+      "new_loans": 6975,
+      "new_debt_usd": 67198010.8
      },
      {
       "drop_pct": 50,
-      "loans": 8273,
-      "debt_usd": 82733814.31,
-      "new_loans": 8273,
-      "new_debt_usd": 82733814.31
+      "loans": 8220,
+      "debt_usd": 82141694.25,
+      "new_loans": 8220,
+      "new_debt_usd": 82141694.25
      }
     ]
    }
@@ -1223,9 +1219,9 @@
    "reserve": "64AZMUHLB6NYvQSt41JTer4v8NAFDCz5sUPb7dYpCxa",
    "symbol": "adraSOL",
    "family": "LST",
-   "price_usd": 64.09621103042684,
+   "price_usd": 64.62675015814256,
    "price_source": "scope",
-   "price_age_s": 59,
+   "price_age_s": 58,
    "liquidation_threshold": 0.55,
    "borrow_factor": 1.25
   },
@@ -1233,9 +1229,9 @@
    "reserve": "6U9CnJYCQwHUEmf4Pq4oGVKHVvD29wZvtPbFNjYmgjaF",
    "symbol": "bbSOL",
    "family": "LST",
-   "price_usd": 67.86194355625287,
+   "price_usd": 68.42365252095898,
    "price_source": "scope",
-   "price_age_s": 59,
+   "price_age_s": 58,
    "liquidation_threshold": 0.55,
    "borrow_factor": 1.25
   },
@@ -1243,9 +1239,9 @@
    "reserve": "Fqjbo3L4NAyzPcy6swv1XXLm1c7tUTKWMDkjCo9mfSDq",
    "symbol": "bnSOL",
    "family": "LST",
-   "price_usd": 65.59763914462418,
+   "price_usd": 66.14060593926797,
    "price_source": "scope",
-   "price_age_s": 59,
+   "price_age_s": 58,
    "liquidation_threshold": 0.55,
    "borrow_factor": 1.25
   },
@@ -1253,9 +1249,9 @@
    "reserve": "Ht9NoB1udjpRqws1sCw1j2dL7MeTDHYCDdDFkbc1Arst",
    "symbol": "bonkSOL",
    "family": "LST",
-   "price_usd": 69.57408934293954,
+   "price_usd": 70.14997013337103,
    "price_source": "scope",
-   "price_age_s": 59,
+   "price_age_s": 58,
    "liquidation_threshold": 0.55,
    "borrow_factor": 1.25
   },
@@ -1263,9 +1259,9 @@
    "reserve": "H9vmCVd77N1HZa36eBn3UnftYmg4vQzPfm1RxabHAMER",
    "symbol": "bSOL",
    "family": "LST",
-   "price_usd": 76.28480077642267,
+   "price_usd": 76.91622767380171,
    "price_source": "scope",
-   "price_age_s": 59,
+   "price_age_s": 58,
    "liquidation_threshold": 0.55,
    "borrow_factor": 1.25
   },
@@ -1275,7 +1271,7 @@
    "family": "STABLE",
    "price_usd": 1.0,
    "price_source": "scope",
-   "price_age_s": 57,
+   "price_age_s": 5,
    "liquidation_threshold": 0.9,
    "borrow_factor": 1.0
   },
@@ -1283,9 +1279,9 @@
    "reserve": "37Jk2zkz23vkAYBT66HM2gaqJuNg2nYLsCreQAVt5MWK",
    "symbol": "cbBTC",
    "family": "BTC",
-   "price_usd": 44820.74618179,
+   "price_usd": 45545.528505885195,
    "price_source": "scope",
-   "price_age_s": 59,
+   "price_age_s": 58,
    "liquidation_threshold": 0.8,
    "borrow_factor": 1.15
   },
@@ -1293,9 +1289,9 @@
    "reserve": "FMbsZf4HuQ1a8a7VdmALT3S8WRfu3EocphRKPXxRsfGd",
    "symbol": "cdcSOL",
    "family": "LST",
-   "price_usd": 64.08371433844559,
+   "price_usd": 64.61415002816194,
    "price_source": "scope",
-   "price_age_s": 59,
+   "price_age_s": 58,
    "liquidation_threshold": 0.55,
    "borrow_factor": 1.25
   },
@@ -1303,9 +1299,9 @@
    "reserve": "BvafE5Sm6rLrBbVRtJ2FkCzfNJQ2TjcL8bvPZULUDYrt",
    "symbol": "cgntSOL",
    "family": "LST",
-   "price_usd": 75.31526701293093,
+   "price_usd": 75.93866885560377,
    "price_source": "scope",
-   "price_age_s": 59,
+   "price_age_s": 58,
    "liquidation_threshold": 0.55,
    "borrow_factor": 1.25
   },
@@ -1315,7 +1311,7 @@
    "family": "OTHER",
    "price_usd": 1e-06,
    "price_source": "scope",
-   "price_age_s": 2,
+   "price_age_s": 7,
    "liquidation_threshold": 0.8,
    "borrow_factor": 1.0
   },
@@ -1323,9 +1319,9 @@
    "reserve": "CkgQnPbuHHwSv2mNdAKH79TKSqC6jsyttK9yh4MPH6z3",
    "symbol": "dfdvSOL",
    "family": "LST",
-   "price_usd": 63.738802837139325,
+   "price_usd": 64.26638361477437,
    "price_source": "scope",
-   "price_age_s": 59,
+   "price_age_s": 58,
    "liquidation_threshold": 0.73,
    "borrow_factor": 1.25
   },
@@ -1333,9 +1329,9 @@
    "reserve": "StGKGcLQoTsWzQ1tFY2bWqrdiuBhqdFE4niiAutQxQB",
    "symbol": "dSOL",
    "family": "LST",
-   "price_usd": 70.48113686575412,
+   "price_usd": 71.06452586210644,
    "price_source": "scope",
-   "price_age_s": 59,
+   "price_age_s": 58,
    "liquidation_threshold": 0.73,
    "borrow_factor": 1.25
   },
@@ -1343,9 +1339,9 @@
    "reserve": "febGYTnFX4GbSGoFHFeJXUHgNaK53fB23uDins9Jp1E",
    "symbol": "ETH",
    "family": "ETH",
-   "price_usd": 1477.110293435,
+   "price_usd": 1475.50896366,
    "price_source": "scope",
-   "price_age_s": 10,
+   "price_age_s": 53,
    "liquidation_threshold": 0.8,
    "borrow_factor": 1.25
   },
@@ -1353,9 +1349,9 @@
    "reserve": "EGPE45iPkme8G8C1xFDNZoZeHdP3aRYtaAfAQuuwrcGZ",
    "symbol": "EURC",
    "family": "STABLE",
-   "price_usd": 1.07014877,
+   "price_usd": 1.07043194,
    "price_source": "scope",
-   "price_age_s": 59,
+   "price_age_s": 11,
    "liquidation_threshold": 0.0,
    "borrow_factor": 1.15
   },
@@ -1363,9 +1359,9 @@
    "reserve": "2EXNMnkHE5TY1wTwA9UKi3wpTvoXpFsDPeGC5GVttu5F",
    "symbol": "fBTC",
    "family": "BTC",
-   "price_usd": 44820.74618179,
+   "price_usd": 45545.528505885195,
    "price_source": "scope",
-   "price_age_s": 59,
+   "price_age_s": 58,
    "liquidation_threshold": 0.8,
    "borrow_factor": 1.15
   },
@@ -1373,9 +1369,9 @@
    "reserve": "Bpc4kAh29J3YDQUMJJdGdr1zBAhTQjC48R1B8YTWudsi",
    "symbol": "FDUSD",
    "family": "STABLE",
-   "price_usd": 0.99754651,
+   "price_usd": 0.99718625,
    "price_source": "scope",
-   "price_age_s": 59,
+   "price_age_s": 11,
    "liquidation_threshold": 0.0,
    "borrow_factor": 1.0
   },
@@ -1383,9 +1379,9 @@
    "reserve": "8qnVHjKMcWAdkFnKvmRigj9J7UAVj2ooJ83GfeNn2DpR",
    "symbol": "fwdSOL",
    "family": "LST",
-   "price_usd": 60.90135080130561,
+   "price_usd": 61.405445333750414,
    "price_source": "scope",
-   "price_age_s": 59,
+   "price_age_s": 58,
    "liquidation_threshold": 0.73,
    "borrow_factor": 1.25
   },
@@ -1393,9 +1389,9 @@
    "reserve": "CExamod1Ai3d1N8Vh7sBjt5xbZzb2VmGMAFocf7fxCzm",
    "symbol": "hSOL",
    "family": "LST",
-   "price_usd": 68.83456431854708,
+   "price_usd": 69.40445383592659,
    "price_source": "scope",
-   "price_age_s": 59,
+   "price_age_s": 58,
    "liquidation_threshold": 0.73,
    "borrow_factor": 1.25
   },
@@ -1403,9 +1399,9 @@
    "reserve": "B5uYvxUcwX5fCB4msGU4DaHh8k6fsSkKHNboy94F9vbt",
    "symbol": "hubSOL",
    "family": "LST",
-   "price_usd": 69.37934713404319,
+   "price_usd": 69.95361599830653,
    "price_source": "scope",
-   "price_age_s": 59,
+   "price_age_s": 58,
    "liquidation_threshold": 0.55,
    "borrow_factor": 1.25
   },
@@ -1413,9 +1409,9 @@
    "reserve": "EVbyPKrHG6WBfm4dLxLMJpUDY43cCAcHSpV3KYjKsktW",
    "symbol": "JITOSOL",
    "family": "LST",
-   "price_usd": 75.46503133171113,
+   "price_usd": 76.08967286678872,
    "price_source": "scope",
-   "price_age_s": 59,
+   "price_age_s": 58,
    "liquidation_threshold": 0.73,
    "borrow_factor": 1.25
   },
@@ -1423,7 +1419,7 @@
    "reserve": "EAA3VVsxUuQB1Tm5x7TJkq9ATtiX5Qwq8ok7gXwim7oo",
    "symbol": "JLP",
    "family": "OTHER",
-   "price_usd": 3.2114460394455673,
+   "price_usd": 3.233251019442188,
    "price_source": "scope",
    "price_age_s": 19,
    "liquidation_threshold": 0.6,
@@ -1433,9 +1429,9 @@
    "reserve": "HD93Fq3gmVh3J7euJJ5MBw8Ph3ebeMFS699JQePN4XgN",
    "symbol": "jSOL",
    "family": "LST",
-   "price_usd": 79.77254686569921,
+   "price_usd": 80.43284264214864,
    "price_source": "scope",
-   "price_age_s": 59,
+   "price_age_s": 58,
    "liquidation_threshold": 0.55,
    "borrow_factor": 1.25
   },
@@ -1443,9 +1439,9 @@
    "reserve": "9Ukd2MSw5RvVFaN8jLhWxjHLEGiF1F6Hf7v3Zq5hZsKB",
    "symbol": "JTO",
    "family": "OTHER",
-   "price_usd": 0.13720789,
+   "price_usd": 0.14130148,
    "price_source": "scope",
-   "price_age_s": 62,
+   "price_age_s": 38,
    "liquidation_threshold": 0.0,
    "borrow_factor": 2.5
   },
@@ -1453,9 +1449,9 @@
    "reserve": "4AFAGAm5G8fkcKy7QerL88E7BiSE22ZRbvJzvaKjayor",
    "symbol": "JUP",
    "family": "OTHER",
-   "price_usd": 0.18537608,
+   "price_usd": 0.19188112,
    "price_source": "scope",
-   "price_age_s": 34,
+   "price_age_s": 7,
    "liquidation_threshold": 0.0,
    "borrow_factor": 2.5
   },
@@ -1463,9 +1459,9 @@
    "reserve": "DGQZWCY17gGtBUgdaFs1VreJWsodkjFxndPsskwFKGpp",
    "symbol": "JupSOL",
    "family": "LST",
-   "price_usd": 70.18896428653021,
+   "price_usd": 70.76993454746072,
    "price_source": "scope",
-   "price_age_s": 59,
+   "price_age_s": 58,
    "liquidation_threshold": 0.73,
    "borrow_factor": 1.25
   },
@@ -1475,7 +1471,7 @@
    "family": "OTHER",
    "price_usd": 1.0,
    "price_source": "scope",
-   "price_age_s": 752,
+   "price_age_s": 589,
    "liquidation_threshold": 0.0,
    "borrow_factor": 1.0
   },
@@ -1485,7 +1481,7 @@
    "family": "OTHER",
    "price_usd": 1e-06,
    "price_source": "scope",
-   "price_age_s": 2,
+   "price_age_s": 7,
    "liquidation_threshold": 0.0,
    "borrow_factor": 1.0
   },
@@ -1495,7 +1491,7 @@
    "family": "OTHER",
    "price_usd": 1e-06,
    "price_source": "scope",
-   "price_age_s": 2,
+   "price_age_s": 7,
    "liquidation_threshold": 0.0,
    "borrow_factor": 1.0
   },
@@ -1505,7 +1501,7 @@
    "family": "OTHER",
    "price_usd": 1.0,
    "price_source": "scope",
-   "price_age_s": 752,
+   "price_age_s": 589,
    "liquidation_threshold": 0.0,
    "borrow_factor": 1.0
   },
@@ -1515,7 +1511,7 @@
    "family": "OTHER",
    "price_usd": 1.0,
    "price_source": "scope",
-   "price_age_s": 64,
+   "price_age_s": 21,
    "liquidation_threshold": 0.0,
    "borrow_factor": 1.0
   },
@@ -1523,9 +1519,9 @@
    "reserve": "HMCXsf1jFUDbvGGhvUzCzwkKbmUhxhxz7gYZwXpTuReT",
    "symbol": "laineSOL",
    "family": "LST",
-   "price_usd": 77.59733015244326,
+   "price_usd": 78.2396211582779,
    "price_source": "scope",
-   "price_age_s": 59,
+   "price_age_s": 58,
    "liquidation_threshold": 0.55,
    "borrow_factor": 1.25
   },
@@ -1533,9 +1529,9 @@
    "reserve": "J5oj3VKWQNKRZx3heWZx7JZC59AEDQ9UQwqqiy63nCuf",
    "symbol": "lanternSOL",
    "family": "LST",
-   "price_usd": 71.98225993401769,
+   "price_usd": 72.57807370808253,
    "price_source": "scope",
-   "price_age_s": 59,
+   "price_age_s": 58,
    "liquidation_threshold": 0.55,
    "borrow_factor": 1.25
   },
@@ -1543,9 +1539,9 @@
    "reserve": "FBSyPnxtHKLBZ4UeeUyAnbtFuAmTHLtso9YtsqRDRWpM",
    "symbol": "MSOL",
    "family": "LST",
-   "price_usd": 81.61216942222919,
+   "price_usd": 82.28780697602207,
    "price_source": "scope",
-   "price_age_s": 59,
+   "price_age_s": 58,
    "liquidation_threshold": 0.73,
    "borrow_factor": 1.25
   },
@@ -1553,9 +1549,9 @@
    "reserve": "8gVpWfWDCtCcUX1meSphqqpyWBceLCcrs9yEXwKKjQrL",
    "symbol": "nxSOL",
    "family": "LST",
-   "price_usd": 63.31770906657186,
+   "price_usd": 63.84180435390778,
    "price_source": "scope",
-   "price_age_s": 59,
+   "price_age_s": 58,
    "liquidation_threshold": 0.55,
    "borrow_factor": 1.25
   },
@@ -1563,9 +1559,9 @@
    "reserve": "2UFz8kwraHybFyKhGQRwAsE5NtNpAhWs2X5grGoS7hnQ",
    "symbol": "picoSOL",
    "family": "LST",
-   "price_usd": 70.77991232186649,
+   "price_usd": 71.36577398731346,
    "price_source": "scope",
-   "price_age_s": 59,
+   "price_age_s": 58,
    "liquidation_threshold": 0.55,
    "borrow_factor": 1.25
   },
@@ -1573,9 +1569,9 @@
    "reserve": "HV9KsS5mB4b9CFhDJVKdfxWBAomYfUk5PeUsdgMQsUrB",
    "symbol": "pSOL",
    "family": "LST",
-   "price_usd": 63.71413748323158,
+   "price_usd": 64.24151410004384,
    "price_source": "scope",
-   "price_age_s": 59,
+   "price_age_s": 58,
    "liquidation_threshold": 0.73,
    "borrow_factor": 1.25
   },
@@ -1583,9 +1579,9 @@
    "reserve": "2gc9Dm1eB6UgVYFBUN9bWks6Kes9PbWSaPaa9DqyvEiN",
    "symbol": "PYUSD",
    "family": "STABLE",
-   "price_usd": 0.99959553,
+   "price_usd": 0.99977532,
    "price_source": "scope",
-   "price_age_s": 59,
+   "price_age_s": 11,
    "liquidation_threshold": 0.9,
    "borrow_factor": 1.0
   },
@@ -1593,9 +1589,9 @@
    "reserve": "d4A2prbA2whesmvHaL88BH6Ewn5N4bTSU2Ze8P6Bc4Q",
    "symbol": "SOL",
    "family": "SOL",
-   "price_usd": 57.2545612,
+   "price_usd": 57.72847041348492,
    "price_source": "scope",
-   "price_age_s": 59,
+   "price_age_s": 58,
    "liquidation_threshold": 0.8,
    "borrow_factor": 1.25
   },
@@ -1605,7 +1601,7 @@
    "family": "OTHER",
    "price_usd": 1e-06,
    "price_source": "scope",
-   "price_age_s": 2,
+   "price_age_s": 7,
    "liquidation_threshold": 0.0,
    "borrow_factor": 1.3
   },
@@ -1613,9 +1609,9 @@
    "reserve": "2gFjdQLFaFqTKMv4nFGMAP4bX2F5KAsyiJn8yZQHPKSE",
    "symbol": "stkeSOL",
    "family": "LST",
-   "price_usd": 60.44216527306504,
+   "price_usd": 60.94245902094348,
    "price_source": "scope",
-   "price_age_s": 59,
+   "price_age_s": 58,
    "liquidation_threshold": 0.73,
    "borrow_factor": 1.25
   },
@@ -1623,9 +1619,9 @@
    "reserve": "A2J2CEwmwa9aTKbEfNoik6YTyNep9GtvNjU65okWYhwn",
    "symbol": "strongSOL",
    "family": "LST",
-   "price_usd": 69.65236947652302,
+   "price_usd": 70.228898209678,
    "price_source": "scope",
-   "price_age_s": 59,
+   "price_age_s": 58,
    "liquidation_threshold": 0.55,
    "borrow_factor": 1.25
   },
@@ -1633,9 +1629,9 @@
    "reserve": "9JB9EMxEp9gZy3i1jqD2yvNYWKRZCP6f3drdQw853swH",
    "symbol": "STSOL",
    "family": "LST",
-   "price_usd": 57.06585899,
+   "price_usd": 57.73980965,
    "price_source": "scope",
-   "price_age_s": 34,
+   "price_age_s": 7,
    "liquidation_threshold": 0.5,
    "borrow_factor": 1.25
   },
@@ -1643,9 +1639,9 @@
    "reserve": "Hcz1o77tF9TpdEHcvrx29tz7SBKoQEwJA1wuJqGZYnTw",
    "symbol": "tBTC",
    "family": "BTC",
-   "price_usd": 44820.74618179,
+   "price_usd": 45545.528505885195,
    "price_source": "scope",
-   "price_age_s": 59,
+   "price_age_s": 58,
    "liquidation_threshold": 0.5,
    "borrow_factor": 2.0
   },
@@ -1653,9 +1649,9 @@
    "reserve": "6vKCRnEzrxRS1NybsMVEyNE3ztFAxCz6WusiiGft1PbA",
    "symbol": "USD1",
    "family": "STABLE",
-   "price_usd": 0.99881819,
+   "price_usd": 0.99915002,
    "price_source": "scope",
-   "price_age_s": 59,
+   "price_age_s": 11,
    "liquidation_threshold": 0.0,
    "borrow_factor": 1.0
   },
@@ -1663,9 +1659,9 @@
    "reserve": "5xXxt9uVHrcT5b1KveAT5ZWgk2f74aDjnLEDDEeAxgpN",
    "symbol": "USDC",
    "family": "STABLE",
-   "price_usd": 0.99975014,
+   "price_usd": 0.99977624,
    "price_source": "scope",
-   "price_age_s": 59,
+   "price_age_s": 11,
    "liquidation_threshold": 0.9,
    "borrow_factor": 1.0
   },
@@ -1673,9 +1669,9 @@
    "reserve": "6pazpY4icuXZ5sb2jMWAqdG4TtbUoY1SJ45237Fjht9h",
    "symbol": "USDC",
    "family": "STABLE",
-   "price_usd": 0.99975014,
+   "price_usd": 0.99977624,
    "price_source": "scope",
-   "price_age_s": 59,
+   "price_age_s": 11,
    "liquidation_threshold": 0.9,
    "borrow_factor": 1.0
   },
@@ -1683,9 +1679,9 @@
    "reserve": "AWnKJ9dsiHcoDCThxE5E93ikDTAXkApoNwrKM2tp9KFJ",
    "symbol": "USDC",
    "family": "STABLE",
-   "price_usd": 0.99975014,
+   "price_usd": 0.99977624,
    "price_source": "scope",
-   "price_age_s": 59,
+   "price_age_s": 11,
    "liquidation_threshold": 0.9,
    "borrow_factor": 1.0
   },
@@ -1693,9 +1689,9 @@
    "reserve": "D6q6wuQSrifJKZYpR1M8R4YawnLDtDsMmWM1NbBmgJ59",
    "symbol": "USDC",
    "family": "STABLE",
-   "price_usd": 0.99975014,
+   "price_usd": 0.99977624,
    "price_source": "scope",
-   "price_age_s": 59,
+   "price_age_s": 11,
    "liquidation_threshold": 0.9,
    "borrow_factor": 1.0
   },
@@ -1703,9 +1699,9 @@
    "reserve": "ESCkPWKHmgNE7Msf77n9yzqJd5kQVWWGy3o5Mgxhvavp",
    "symbol": "USDG",
    "family": "STABLE",
-   "price_usd": 1.0,
+   "price_usd": 0.99997338,
    "price_source": "scope",
-   "price_age_s": 59,
+   "price_age_s": 11,
    "liquidation_threshold": 0.9,
    "borrow_factor": 1.0
   },
@@ -1715,7 +1711,7 @@
    "family": "STABLE",
    "price_usd": 1.0,
    "price_source": "scope",
-   "price_age_s": 64,
+   "price_age_s": 21,
    "liquidation_threshold": 0.0,
    "borrow_factor": 2.0
   },
@@ -1723,9 +1719,9 @@
    "reserve": "BHUi32TrEsfN2U821G4FprKrR4hTeK4LCWtA3BFetuqA",
    "symbol": "USDS",
    "family": "STABLE",
-   "price_usd": 0.9997904,
+   "price_usd": 0.99978647,
    "price_source": "scope",
-   "price_age_s": 59,
+   "price_age_s": 58,
    "liquidation_threshold": 0.9,
    "borrow_factor": 1.0
   },
@@ -1733,9 +1729,9 @@
    "reserve": "H3t6qZ1JkguCNTi9uzVKqQ7dvt2cum4XiXWom6Gn5e5S",
    "symbol": "USDT",
    "family": "STABLE",
-   "price_usd": 0.99899506,
+   "price_usd": 0.99882,
    "price_source": "scope",
-   "price_age_s": 59,
+   "price_age_s": 58,
    "liquidation_threshold": 0.9,
    "borrow_factor": 1.0
   },
@@ -1745,7 +1741,7 @@
    "family": "STABLE",
    "price_usd": 1.0,
    "price_source": "scope",
-   "price_age_s": 752,
+   "price_age_s": 589,
    "liquidation_threshold": 0.0,
    "borrow_factor": 1.0
   },
@@ -1753,9 +1749,9 @@
    "reserve": "CHBNUPdjeo2N5QkZY2uAqv7TW5EbCTMsfvaskCBuxbom",
    "symbol": "vSOL",
    "family": "LST",
-   "price_usd": 67.91944934584016,
+   "price_usd": 68.48163429923417,
    "price_source": "scope",
-   "price_age_s": 59,
+   "price_age_s": 58,
    "liquidation_threshold": 0.55,
    "borrow_factor": 1.25
   },
@@ -1763,9 +1759,9 @@
    "reserve": "HYnVhjsvU1vBKTPsXs1dWe6cJeuU8E4gjoYpmwe81KzN",
    "symbol": "WBTC",
    "family": "BTC",
-   "price_usd": 44820.74618179,
+   "price_usd": 45545.528505885195,
    "price_source": "scope",
-   "price_age_s": 59,
+   "price_age_s": 58,
    "liquidation_threshold": 0.8,
    "borrow_factor": 1.15
   },
@@ -1773,9 +1769,9 @@
    "reserve": "4eUxuaHSHNTftaui3XVW32d2Ph2hKBLpuMP25gQ5MqF4",
    "symbol": "wstETH",
    "family": "ETH",
-   "price_usd": 1476.53962434,
+   "price_usd": 1475.99346095,
    "price_source": "scope",
-   "price_age_s": 34,
+   "price_age_s": 7,
    "liquidation_threshold": 0.0,
    "borrow_factor": 2.5
   },
@@ -1783,9 +1779,9 @@
    "reserve": "4Hyrqb9Mq7y1wkq4YoqHkPdPx3VQyFY3mxMj67naC1Cb",
    "symbol": "xBTC",
    "family": "BTC",
-   "price_usd": 44820.74618179,
+   "price_usd": 45545.528505885195,
    "price_source": "scope",
-   "price_age_s": 59,
+   "price_age_s": 58,
    "liquidation_threshold": 0.8,
    "borrow_factor": 1.15
   },
@@ -1795,9 +1791,627 @@
    "family": "OTHER",
    "price_usd": 1e-06,
    "price_source": "scope",
-   "price_age_s": 2,
+   "price_age_s": 7,
    "liquidation_threshold": 0.0,
    "borrow_factor": 1.25
   }
- ]
+ ],
+ "live": {
+  "rpc": "https://solana-rpc.publicnode.com",
+  "commitment": "confirmed",
+  "cadence_s": {
+   "prices": 10,
+   "obligations": 15,
+   "reserves": 60
+  },
+  "max_accounts_per_request": 10,
+  "obligation_slice": {
+   "offset": 16,
+   "length": 2272
+  },
+  "reserve_slice": {
+   "offset": 224,
+   "length": 2376
+  },
+  "scope_feeds": [
+   "3NJYftD5sjVfxSnUdZ1wVML8f3aC6mp1CXCL6L7TnU8C",
+   "3t4JZcueEzTbVP6kLxXrL3VpWx45jDer4eqysweBchNH"
+  ],
+  "elevation_groups": {
+   "1": 0.92,
+   "2": 0.92,
+   "3": 0.92,
+   "4": 0.8,
+   "5": 0.8,
+   "6": 0.8,
+   "7": 0.8,
+   "8": 0.95
+  },
+  "reserves": {
+   "2EXNMnkHE5TY1wTwA9UKi3wpTvoXpFsDPeGC5GVttu5F": {
+    "symbol": "fBTC",
+    "liquidation_threshold": 0.8,
+    "borrow_factor": 1.15,
+    "scope_feed": 1,
+    "scope_chain": [
+     208,
+     175
+    ]
+   },
+   "2UFz8kwraHybFyKhGQRwAsE5NtNpAhWs2X5grGoS7hnQ": {
+    "symbol": "picoSOL",
+    "liquidation_threshold": 0.55,
+    "borrow_factor": 1.25,
+    "scope_feed": 1,
+    "scope_chain": [
+     225,
+     3
+    ]
+   },
+   "2gFjdQLFaFqTKMv4nFGMAP4bX2F5KAsyiJn8yZQHPKSE": {
+    "symbol": "stkeSOL",
+    "liquidation_threshold": 0.73,
+    "borrow_factor": 1.25,
+    "scope_feed": 1,
+    "scope_chain": [
+     186,
+     3
+    ]
+   },
+   "2gc9Dm1eB6UgVYFBUN9bWks6Kes9PbWSaPaa9DqyvEiN": {
+    "symbol": "PYUSD",
+    "liquidation_threshold": 0.9,
+    "borrow_factor": 1.0,
+    "scope_feed": 1,
+    "scope_chain": [
+     148
+    ]
+   },
+   "37Jk2zkz23vkAYBT66HM2gaqJuNg2nYLsCreQAVt5MWK": {
+    "symbol": "cbBTC",
+    "liquidation_threshold": 0.8,
+    "borrow_factor": 1.15,
+    "scope_feed": 1,
+    "scope_chain": [
+     175
+    ]
+   },
+   "4AFAGAm5G8fkcKy7QerL88E7BiSE22ZRbvJzvaKjayor": {
+    "symbol": "JUP",
+    "liquidation_threshold": 0.0,
+    "borrow_factor": 2.5,
+    "scope_feed": 0,
+    "scope_chain": [
+     267
+    ]
+   },
+   "4Hyrqb9Mq7y1wkq4YoqHkPdPx3VQyFY3mxMj67naC1Cb": {
+    "symbol": "xBTC",
+    "liquidation_threshold": 0.8,
+    "borrow_factor": 1.15,
+    "scope_feed": 1,
+    "scope_chain": [
+     175
+    ]
+   },
+   "4eUxuaHSHNTftaui3XVW32d2Ph2hKBLpuMP25gQ5MqF4": {
+    "symbol": "wstETH",
+    "liquidation_threshold": 0.0,
+    "borrow_factor": 2.5,
+    "scope_feed": 0,
+    "scope_chain": [
+     1
+    ]
+   },
+   "57U9pEC8NsWvHgWywd2xHTRkGQzWWYsWivxYRhtxZrLB": {
+    "symbol": "kSOLBSOLOrca",
+    "liquidation_threshold": 0.0,
+    "borrow_factor": 1.0,
+    "scope_feed": 0,
+    "scope_chain": [
+     191
+    ]
+   },
+   "5YpGenXaAowj4HS33AvirVb8P4tgue7S7YaY6MyYZ7LD": {
+    "symbol": "CHAI",
+    "liquidation_threshold": 0.8,
+    "borrow_factor": 1.0,
+    "scope_feed": 0,
+    "scope_chain": [
+     3
+    ]
+   },
+   "5xXxt9uVHrcT5b1KveAT5ZWgk2f74aDjnLEDDEeAxgpN": {
+    "symbol": "USDC",
+    "liquidation_threshold": 0.9,
+    "borrow_factor": 1.0,
+    "scope_feed": 1,
+    "scope_chain": [
+     13
+    ]
+   },
+   "64AZMUHLB6NYvQSt41JTer4v8NAFDCz5sUPb7dYpCxa": {
+    "symbol": "adraSOL",
+    "liquidation_threshold": 0.55,
+    "borrow_factor": 1.25,
+    "scope_feed": 1,
+    "scope_chain": [
+     220,
+     3
+    ]
+   },
+   "6U9CnJYCQwHUEmf4Pq4oGVKHVvD29wZvtPbFNjYmgjaF": {
+    "symbol": "bbSOL",
+    "liquidation_threshold": 0.55,
+    "borrow_factor": 1.25,
+    "scope_feed": 1,
+    "scope_chain": [
+     230,
+     3
+    ]
+   },
+   "6pazpY4icuXZ5sb2jMWAqdG4TtbUoY1SJ45237Fjht9h": {
+    "symbol": "USDC",
+    "liquidation_threshold": 0.9,
+    "borrow_factor": 1.0,
+    "scope_feed": 1,
+    "scope_chain": [
+     13
+    ]
+   },
+   "6vKCRnEzrxRS1NybsMVEyNE3ztFAxCz6WusiiGft1PbA": {
+    "symbol": "USD1",
+    "liquidation_threshold": 0.0,
+    "borrow_factor": 1.0,
+    "scope_feed": 1,
+    "scope_chain": [
+     202
+    ]
+   },
+   "75WrtSz7rLCdBvAQhtHi8M2jC8HnpT8iUxcYkdeawr37": {
+    "symbol": "kSOLJITOSOLRaydium",
+    "liquidation_threshold": 0.0,
+    "borrow_factor": 1.0,
+    "scope_feed": 0,
+    "scope_chain": [
+     3
+    ]
+   },
+   "8gVpWfWDCtCcUX1meSphqqpyWBceLCcrs9yEXwKKjQrL": {
+    "symbol": "nxSOL",
+    "liquidation_threshold": 0.55,
+    "borrow_factor": 1.25,
+    "scope_feed": 1,
+    "scope_chain": [
+     150,
+     3
+    ]
+   },
+   "8qnVHjKMcWAdkFnKvmRigj9J7UAVj2ooJ83GfeNn2DpR": {
+    "symbol": "fwdSOL",
+    "liquidation_threshold": 0.73,
+    "borrow_factor": 1.25,
+    "scope_feed": 1,
+    "scope_chain": [
+     176,
+     3
+    ]
+   },
+   "9JB9EMxEp9gZy3i1jqD2yvNYWKRZCP6f3drdQw853swH": {
+    "symbol": "STSOL",
+    "liquidation_threshold": 0.5,
+    "borrow_factor": 1.25,
+    "scope_feed": 0,
+    "scope_chain": [
+     0
+    ]
+   },
+   "9Ukd2MSw5RvVFaN8jLhWxjHLEGiF1F6Hf7v3Zq5hZsKB": {
+    "symbol": "JTO",
+    "liquidation_threshold": 0.0,
+    "borrow_factor": 2.5,
+    "scope_feed": 0,
+    "scope_chain": [
+     146
+    ]
+   },
+   "A2J2CEwmwa9aTKbEfNoik6YTyNep9GtvNjU65okWYhwn": {
+    "symbol": "strongSOL",
+    "liquidation_threshold": 0.55,
+    "borrow_factor": 1.25,
+    "scope_feed": 1,
+    "scope_chain": [
+     216,
+     3
+    ]
+   },
+   "AWnKJ9dsiHcoDCThxE5E93ikDTAXkApoNwrKM2tp9KFJ": {
+    "symbol": "USDC",
+    "liquidation_threshold": 0.9,
+    "borrow_factor": 1.0,
+    "scope_feed": 1,
+    "scope_chain": [
+     13
+    ]
+   },
+   "ApQkX32ULJUzszZDe986aobLDLMNDoGQK8tRm6oD6SsA": {
+    "symbol": "CASH",
+    "liquidation_threshold": 0.9,
+    "borrow_factor": 1.0,
+    "scope_feed": 0,
+    "scope_chain": [
+     507
+    ]
+   },
+   "AxuWrPrJfwrUTvCWRxpkSQct6q8k1YSJzxhyYw2AAmv2": {
+    "symbol": "kUXDUSDCOrca",
+    "liquidation_threshold": 0.0,
+    "borrow_factor": 1.0,
+    "scope_feed": 1,
+    "scope_chain": [
+     12
+    ]
+   },
+   "B5uYvxUcwX5fCB4msGU4DaHh8k6fsSkKHNboy94F9vbt": {
+    "symbol": "hubSOL",
+    "liquidation_threshold": 0.55,
+    "borrow_factor": 1.25,
+    "scope_feed": 1,
+    "scope_chain": [
+     228,
+     3
+    ]
+   },
+   "BHUi32TrEsfN2U821G4FprKrR4hTeK4LCWtA3BFetuqA": {
+    "symbol": "USDS",
+    "liquidation_threshold": 0.9,
+    "borrow_factor": 1.0,
+    "scope_feed": 1,
+    "scope_chain": [
+     19
+    ]
+   },
+   "Bpc4kAh29J3YDQUMJJdGdr1zBAhTQjC48R1B8YTWudsi": {
+    "symbol": "FDUSD",
+    "liquidation_threshold": 0.0,
+    "borrow_factor": 1.0,
+    "scope_feed": 1,
+    "scope_chain": [
+     22
+    ]
+   },
+   "BvafE5Sm6rLrBbVRtJ2FkCzfNJQ2TjcL8bvPZULUDYrt": {
+    "symbol": "cgntSOL",
+    "liquidation_threshold": 0.55,
+    "borrow_factor": 1.25,
+    "scope_feed": 1,
+    "scope_chain": [
+     212,
+     3
+    ]
+   },
+   "CExamod1Ai3d1N8Vh7sBjt5xbZzb2VmGMAFocf7fxCzm": {
+    "symbol": "hSOL",
+    "liquidation_threshold": 0.73,
+    "borrow_factor": 1.25,
+    "scope_feed": 1,
+    "scope_chain": [
+     223,
+     3
+    ]
+   },
+   "CHBNUPdjeo2N5QkZY2uAqv7TW5EbCTMsfvaskCBuxbom": {
+    "symbol": "vSOL",
+    "liquidation_threshold": 0.55,
+    "borrow_factor": 1.25,
+    "scope_feed": 1,
+    "scope_chain": [
+     227,
+     3
+    ]
+   },
+   "CkgQnPbuHHwSv2mNdAKH79TKSqC6jsyttK9yh4MPH6z3": {
+    "symbol": "dfdvSOL",
+    "liquidation_threshold": 0.73,
+    "borrow_factor": 1.25,
+    "scope_feed": 1,
+    "scope_chain": [
+     219,
+     3
+    ]
+   },
+   "D6q6wuQSrifJKZYpR1M8R4YawnLDtDsMmWM1NbBmgJ59": {
+    "symbol": "USDC",
+    "liquidation_threshold": 0.9,
+    "borrow_factor": 1.0,
+    "scope_feed": 1,
+    "scope_chain": [
+     13
+    ]
+   },
+   "DGQZWCY17gGtBUgdaFs1VreJWsodkjFxndPsskwFKGpp": {
+    "symbol": "JupSOL",
+    "liquidation_threshold": 0.73,
+    "borrow_factor": 1.25,
+    "scope_feed": 1,
+    "scope_chain": [
+     224,
+     3
+    ]
+   },
+   "DaGyAQJrdkLCzYZiUWg49NV8vabDnhR7ETwLu5eQgL56": {
+    "symbol": "USDH",
+    "liquidation_threshold": 0.0,
+    "borrow_factor": 2.0,
+    "scope_feed": 1,
+    "scope_chain": [
+     12
+    ]
+   },
+   "EAA3VVsxUuQB1Tm5x7TJkq9ATtiX5Qwq8ok7gXwim7oo": {
+    "symbol": "JLP",
+    "liquidation_threshold": 0.6,
+    "borrow_factor": 1.0,
+    "scope_feed": 0,
+    "scope_chain": [
+     416
+    ]
+   },
+   "EGPE45iPkme8G8C1xFDNZoZeHdP3aRYtaAfAQuuwrcGZ": {
+    "symbol": "EURC",
+    "liquidation_threshold": 0.0,
+    "borrow_factor": 1.15,
+    "scope_feed": 1,
+    "scope_chain": [
+     249
+    ]
+   },
+   "ESCkPWKHmgNE7Msf77n9yzqJd5kQVWWGy3o5Mgxhvavp": {
+    "symbol": "USDG",
+    "liquidation_threshold": 0.9,
+    "borrow_factor": 1.0,
+    "scope_feed": 1,
+    "scope_chain": [
+     25
+    ]
+   },
+   "EVbyPKrHG6WBfm4dLxLMJpUDY43cCAcHSpV3KYjKsktW": {
+    "symbol": "JITOSOL",
+    "liquidation_threshold": 0.73,
+    "borrow_factor": 1.25,
+    "scope_feed": 1,
+    "scope_chain": [
+     210,
+     3
+    ]
+   },
+   "FBSyPnxtHKLBZ4UeeUyAnbtFuAmTHLtso9YtsqRDRWpM": {
+    "symbol": "MSOL",
+    "liquidation_threshold": 0.73,
+    "borrow_factor": 1.25,
+    "scope_feed": 1,
+    "scope_chain": [
+     235,
+     3
+    ]
+   },
+   "FMbsZf4HuQ1a8a7VdmALT3S8WRfu3EocphRKPXxRsfGd": {
+    "symbol": "cdcSOL",
+    "liquidation_threshold": 0.55,
+    "borrow_factor": 1.25,
+    "scope_feed": 1,
+    "scope_chain": [
+     217,
+     3
+    ]
+   },
+   "FPAwg5jadDs8AvUtvtAbit2RCZdkZES6yY5X6nCSuEw9": {
+    "symbol": "kSOLMSOLRaydium",
+    "liquidation_threshold": 0.0,
+    "borrow_factor": 1.0,
+    "scope_feed": 0,
+    "scope_chain": [
+     191
+    ]
+   },
+   "Fqjbo3L4NAyzPcy6swv1XXLm1c7tUTKWMDkjCo9mfSDq": {
+    "symbol": "bnSOL",
+    "liquidation_threshold": 0.55,
+    "borrow_factor": 1.25,
+    "scope_feed": 1,
+    "scope_chain": [
+     229,
+     3
+    ]
+   },
+   "G31zKdH2SkDZPhmoQraep5xbTSPyk3VZxAeBdC3nmq5J": {
+    "symbol": "STEP",
+    "liquidation_threshold": 0.0,
+    "borrow_factor": 1.3,
+    "scope_feed": 0,
+    "scope_chain": [
+     3
+    ]
+   },
+   "GFLLgX9V6PR1PzhgsGzeyUddpt2ws2PBRAxRwoLrboGp": {
+    "symbol": "kSOLJITOSOLOrca",
+    "liquidation_threshold": 0.0,
+    "borrow_factor": 1.0,
+    "scope_feed": 0,
+    "scope_chain": [
+     3
+    ]
+   },
+   "Ggn9EUzL5QQPM8JPsyu1MU1uD3rGJty7iXddLQnmxPyS": {
+    "symbol": "xSTEP",
+    "liquidation_threshold": 0.0,
+    "borrow_factor": 1.25,
+    "scope_feed": 0,
+    "scope_chain": [
+     3
+    ]
+   },
+   "GhGPbkWmPjSkbkgZbhNGBTxzwQKjqDpZwNfaf2gQKgdG": {
+    "symbol": "UXD",
+    "liquidation_threshold": 0.0,
+    "borrow_factor": 1.0,
+    "scope_feed": 0,
+    "scope_chain": [
+     191
+    ]
+   },
+   "H3t6qZ1JkguCNTi9uzVKqQ7dvt2cum4XiXWom6Gn5e5S": {
+    "symbol": "USDT",
+    "liquidation_threshold": 0.9,
+    "borrow_factor": 1.0,
+    "scope_feed": 1,
+    "scope_chain": [
+     16
+    ]
+   },
+   "H9vmCVd77N1HZa36eBn3UnftYmg4vQzPfm1RxabHAMER": {
+    "symbol": "bSOL",
+    "liquidation_threshold": 0.55,
+    "borrow_factor": 1.25,
+    "scope_feed": 1,
+    "scope_chain": [
+     211,
+     3
+    ]
+   },
+   "HD93Fq3gmVh3J7euJJ5MBw8Ph3ebeMFS699JQePN4XgN": {
+    "symbol": "jSOL",
+    "liquidation_threshold": 0.55,
+    "borrow_factor": 1.25,
+    "scope_feed": 1,
+    "scope_chain": [
+     222,
+     3
+    ]
+   },
+   "HMCXsf1jFUDbvGGhvUzCzwkKbmUhxhxz7gYZwXpTuReT": {
+    "symbol": "laineSOL",
+    "liquidation_threshold": 0.55,
+    "borrow_factor": 1.25,
+    "scope_feed": 1,
+    "scope_chain": [
+     214,
+     3
+    ]
+   },
+   "HV9KsS5mB4b9CFhDJVKdfxWBAomYfUk5PeUsdgMQsUrB": {
+    "symbol": "pSOL",
+    "liquidation_threshold": 0.73,
+    "borrow_factor": 1.25,
+    "scope_feed": 1,
+    "scope_chain": [
+     221,
+     3
+    ]
+   },
+   "HYnVhjsvU1vBKTPsXs1dWe6cJeuU8E4gjoYpmwe81KzN": {
+    "symbol": "WBTC",
+    "liquidation_threshold": 0.8,
+    "borrow_factor": 1.15,
+    "scope_feed": 1,
+    "scope_chain": [
+     175
+    ]
+   },
+   "Hcz1o77tF9TpdEHcvrx29tz7SBKoQEwJA1wuJqGZYnTw": {
+    "symbol": "tBTC",
+    "liquidation_threshold": 0.5,
+    "borrow_factor": 2.0,
+    "scope_feed": 1,
+    "scope_chain": [
+     175
+    ]
+   },
+   "Ht9NoB1udjpRqws1sCw1j2dL7MeTDHYCDdDFkbc1Arst": {
+    "symbol": "bonkSOL",
+    "liquidation_threshold": 0.55,
+    "borrow_factor": 1.25,
+    "scope_feed": 1,
+    "scope_chain": [
+     226,
+     3
+    ]
+   },
+   "J5oj3VKWQNKRZx3heWZx7JZC59AEDQ9UQwqqiy63nCuf": {
+    "symbol": "lanternSOL",
+    "liquidation_threshold": 0.55,
+    "borrow_factor": 1.25,
+    "scope_feed": 1,
+    "scope_chain": [
+     215,
+     3
+    ]
+   },
+   "StGKGcLQoTsWzQ1tFY2bWqrdiuBhqdFE4niiAutQxQB": {
+    "symbol": "dSOL",
+    "liquidation_threshold": 0.73,
+    "borrow_factor": 1.25,
+    "scope_feed": 1,
+    "scope_chain": [
+     213,
+     3
+    ]
+   },
+   "d4A2prbA2whesmvHaL88BH6Ewn5N4bTSU2Ze8P6Bc4Q": {
+    "symbol": "SOL",
+    "liquidation_threshold": 0.8,
+    "borrow_factor": 1.25,
+    "scope_feed": 1,
+    "scope_chain": [
+     3
+    ]
+   },
+   "febGYTnFX4GbSGoFHFeJXUHgNaK53fB23uDins9Jp1E": {
+    "symbol": "ETH",
+    "liquidation_threshold": 0.8,
+    "borrow_factor": 1.25,
+    "scope_feed": 0,
+    "scope_chain": [
+     246
+    ]
+   }
+  },
+  "obligations": [
+   "2oVwvViCa4gZTVC95K95fUHLMBnLaWiUXVPwor7gqXAs",
+   "3XDamr56MdQGjLXVAwpaB13uxjz5B3gEgxPTeZGFpqqb",
+   "4k87ephDLGTkDBNWbSff9Ex7R9skyAiSRv5pPvppHFy6",
+   "jvXbK8RBMjfjas6dEbgQE92ciS3oJHAzqphAismkQeM",
+   "D5CvS86ZPL15xamHH2zVH1ZPv6kYSAUdGHgnfhookRUY",
+   "EUuGahAXhH6KZVEPd6qNzaHrdepH85YWngoE3aaWwz6Y",
+   "ECpwbjypedKQaVvoKYqasromEWMRFQ6jw2MpftaiNyJc",
+   "3JP1fjiFhm17WRzssYmxYKpNFg4744KNvzn2Kcw9MTF9",
+   "4f7htjEY2iYGefU7TbkGFFMzWtyduEdJG5bXbqeJTuPy",
+   "8xwViRSGPHYMH6HZAKcVRvpwjuMZR7NhApfH77Z1PoH4",
+   "AjH5ep9gEfWtWmKWEb3XYCmuZ8uyF5FUfyyc7zYE9NTh",
+   "C7kc2q38xcxXXXC1sTNJ7QcYfRCFEH8UXkXZMvwcesU5",
+   "Fcm42h1sMDqZ2af94fKtTfEPhKcwmNHYXythraKSK4zb",
+   "8R1reTTWcvhQuj6vPvdvkKw6tmvaHVMfHyYmq1p9hQ1r",
+   "8NB4yaRrf5jD5RGeXgr2AwUJuJsrJccmyYFB1EED1337",
+   "7hD3qn1P5aqThcdDUtKXcN4R3ZSVRHLY5LBtEiGmbTQg",
+   "4jDTneL4J5XxEDrYjHm7bgo6EWdufuPkAX2VVuWTm3cv",
+   "6atu9aqHVJ6Gy7uxyD8CRPtAwEiNzrtKkdFMQsNyFeQt",
+   "2ThkZrrjeWJUHkTRkopwjQqhwBtggho3KFDQANVjYi24",
+   "BK7qEPfTMZJfN45QqQVA4eJA7N9CVZaNSeV68bazT2Gu",
+   "8WJbrraBT9L91ZtGKqHLqFjd7dRb6jtjv62hGzH56fwv",
+   "Ege5QMbZVBBxepZMPtmsjztGy1ng6Qwsw7Zp9nyDHZ6S",
+   "3C6CaTCJquGUSYo2NKz2Kfe6R4TywhVcXSyxdktEkJsQ",
+   "8VriC4GiZk8hrCnpubok2sBofdT4NTBnFkNzPN4dDPbL",
+   "8LrfR5UDVJPUdA5p4cxdtw72BipSJg8mEJyaqmetys6d",
+   "HKnvCBatfDhLmaLxNKfF4mDWGntLmTkgjuEjvqFAm1RN",
+   "BBxeN1oTsCq8D5UX758qMSrTWTArFpqrDVmPhGwqFZMA",
+   "13MXKfEg6izJbfiQ6ZJ513L7cfBPY499oYQ1aqenNHPE",
+   "FSXJYu296AKxw9X5Ugqj53qyTzrg4pNbDh4qNSeLp4Dh",
+   "93fpx4BxReEB57qQUWDmvxeYw38w6ExCE3PU5s81NZNB",
+   "M8JBiompwVNo2vMKSe7i37BaTWRYapdQDr5gWzVs52N",
+   "4xbbvQfjCaoukcPSpSfg5nngUAmXvFoyA6ycmoTcPQET",
+   "3SymjbX5WznJTA7kzWiiSrgtMRogdx7YSSWLk8Eisg6i",
+   "GSciwkC2cQ8sT3ajDnqqD26LxoWLCsb9WjLN1nk2ZGQV",
+   "3gM4ZXLRRWCudBwD9rnwEq56csuDfRHJBetCRSYF6RMb"
+  ]
+ }
 }

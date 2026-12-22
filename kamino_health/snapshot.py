@@ -5,8 +5,14 @@ import collections
 import time
 
 from .health import FAMILIES, Loan, MarketState, correlated, family
+from .layout import O_BASE, O_LEN, R_STATE_BASE, R_STATE_END
 
 SCHEMA = "kamino-health/1"
+# RPC the visitor's browser uses for live mode. It must accept browser (CORS) requests without an API key:
+# api.mainnet-beta.solana.com answers 403 to any request that carries a web Origin, so it cannot be used here.
+LIVE_RPC = "https://solana-rpc.publicnode.com"
+LIVE_CADENCE_S = {"prices": 10, "obligations": 15, "reserves": 60}
+LIVE_MAX_ACCOUNTS = 10   # accounts per getMultipleAccounts call that the live RPC accepts (PublicNode: 10, no batching)
 BANDS = [  # (label, min distance, max distance) - distance = 1 - health
     ("liquidatable now", None, 0.0),
     ("0-1%", 0.0, 0.01),
@@ -41,7 +47,32 @@ def r2(x: float) -> float:
     return round(x, 2)
 
 
-def build(state: MarketState, label: str, min_debt: float = 10.0, big_loan: float = 1000.0, top_n: int = 25) -> dict:
+def live_config(state: MarketState, obligations: list[str], rpc_url: str = LIVE_RPC) -> dict:
+    """Everything the browser needs to re-read the tracked loans and the prices from chain and recompute health with
+    the same math as health.py (web/assets/health.js): which accounts and byte ranges to fetch, and the static
+    reserve config (thresholds, borrow factors, Scope price chains) that the sliced reads do not include."""
+    feeds = sorted({r.scope_feed for r in state.reserves.values() if r.scope_chain})
+    egs = state.market.elevation_groups if state.market else {}
+    return {
+        "rpc": rpc_url,
+        "commitment": "confirmed",
+        "cadence_s": dict(LIVE_CADENCE_S),
+        "max_accounts_per_request": LIVE_MAX_ACCOUNTS,
+        "obligation_slice": {"offset": O_BASE, "length": O_LEN},
+        "reserve_slice": {"offset": R_STATE_BASE, "length": R_STATE_END - R_STATE_BASE},
+        "scope_feeds": feeds,
+        "elevation_groups": {str(k): v[0] for k, v in sorted(egs.items())},
+        "reserves": {addr: {"symbol": r.symbol, "liquidation_threshold": r.liq_threshold,
+                            "borrow_factor": r.borrow_factor,
+                            "scope_feed": feeds.index(r.scope_feed) if r.scope_chain else None,
+                            "scope_chain": list(r.scope_chain)}
+                     for addr, r in sorted(state.reserves.items())},
+        "obligations": obligations,
+    }
+
+
+def build(state: MarketState, label: str, min_debt: float = 10.0, big_loan: float = 1000.0, top_n: int = 25,
+          live_rpc: str | None = LIVE_RPC) -> dict:
     all_loans = state.loans("oracle")
     loans = [ln for ln in all_loans if ln.debt >= min_debt]
     dust = len(all_loans) - len(loans)
@@ -150,4 +181,7 @@ def build(state: MarketState, label: str, min_debt: float = 10.0, big_loan: floa
         "stress": {"shocks_pct": list(SHOCKS), "note": "the named assets fall in USD, everything else unchanged; SOL "
                    "includes liquid-staking tokens (LSTs), BTC includes wrapped BTC; the depeg row moves LSTs only", "scenarios": scenarios},
         "reserves": res_rows,
+        **({"live": live_config(state, list(dict.fromkeys([x["obligation"] for x in top] +
+                                                          [x["obligation"] for x in biggest_rows])), live_rpc)}
+           if live_rpc else {}),
     }

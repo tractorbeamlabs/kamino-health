@@ -25,6 +25,11 @@ O_ST_BFDEBT, O_ST_UNHEALTHY = 2208 - 16, 2256 - 16   # program-stored bf-adjuste
 O_EG = 2285 - 16                       # elevation group id
 HAS_DEBT_OFFSET = 2287                 # absolute offset of the has_debt flag (used as a getProgramAccounts filter)
 
+# Reserve bytes that change between snapshots: available liquidity @224, borrowed_amount_sf @232, market price @248,
+# its timestamp @264, decimals @272, cumulative borrow rate @296, protocol/referrer fees @344..392, cToken supply @2592.
+# The browser's live mode fetches only this range (dataSlice); everything else it needs is static config.
+R_STATE_BASE, R_STATE_END = 224, 2600
+
 # Scope OraclePrices account: 8-byte discriminator + 32-byte oracle_mappings pubkey, then DatedPrice[512] of 56 bytes
 SCOPE_BASE, SCOPE_STRIDE = 40, 56
 

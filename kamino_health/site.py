@@ -30,7 +30,7 @@ def write_atomic(path: str, text: str) -> None:
 def asset_versions() -> dict:
     """Short content hashes used as ?v= cache-busters for CSS/JS."""
     out = {}
-    for rel in ("assets/app.css", "assets/app.js"):
+    for rel in ("assets/app.css", "assets/app.js", "assets/health.js"):
         p = os.path.join(WEB_DIR, *rel.split("/"))
         if os.path.exists(p):
             with open(p, "rb") as f:

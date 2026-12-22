@@ -10,10 +10,12 @@ the program's own rules, and publishes:
 - **a stress table**: how much debt becomes liquidatable if SOL / BTC / ETH fall 5-50%, or if SOL liquid-staking
   tokens lose value against SOL
 - the **prices** used (Scope oracle, with age) and each asset's liquidation threshold / borrow factor
+- **live mode**: between snapshots the visitor's browser re-reads the oracle prices and the riskiest loans directly
+  from Solana and recomputes their health every 10-15 s (see [Live mode](#live-mode))
 
 Output is a small JSON snapshot (stable schema, below) and a static dashboard site (server-rendered HTML with
-charts, light/dark themes and a JSON API; a small vanilla JS file adds tooltips, sorting and filtering, but every
-number is in the HTML), plus a plain-text terminal view. No framework, no build step, no CDN.
+charts, light/dark themes and a JSON API; small vanilla JS files add tooltips, sorting, filtering and live mode, but
+every number is in the HTML), plus a plain-text terminal view. No framework, no build step, no CDN.
 
 ## Why it matters
 
@@ -48,6 +50,7 @@ python -m kamino_health loop --every 600         # regenerate every 10 min (min 
 python -m kamino_health render data/snapshot.json --site out/     # re-render the whole site, no RPC
 python -m kamino_health validate --n 20          # cross-check health against Kamino's public API
 python -m unittest discover -s tests             # offline tests
+node --test tests/test_health_js.mjs             # JS/Python parity of the live-mode health math (Node 18+)
 ```
 
 Serve `data/` with any static web server (nginx, Cloudflare Pages, S3...).
@@ -65,6 +68,7 @@ Serve `data/` with any static web server (nginx, Cloudflare Pages, S3...).
 | `KH_SITE_URL` | `https://tractorbeamlabs.github.io/kamino-health/` | Public URL of the site (canonical link, social cards, sitemap). |
 | `KH_MIN_DEBT_USD` | `10` | Loans with less debt are counted separately as dust. |
 | `KH_BIG_LOAN_USD` | `1000` | Minimum debt for the "closest loans" table. |
+| `KH_LIVE_RPC` | `https://solana-rpc.publicnode.com` | RPC the visitor's browser uses for live mode. It is published in the page, so it must be a keyless endpoint that accepts browser (CORS) requests. `off` disables live mode. |
 
 **RPC load**: one snapshot = 5 RPC calls (market, reserves, oracle accounts, all obligations with debt via one
 filtered `getProgramAccounts` with a data slice, slot). It took ~4 s on the public endpoint. Public endpoints may
@@ -111,6 +115,46 @@ that triggers liquidation.
 A scenario multiplies the chosen families' prices and recomputes every loan's health; the table shows total debt
 (at stressed prices) of loans at `health >= 1` and how many of them are newly liquidatable.
 
+## Live mode
+
+The snapshot is rebuilt about every 15 minutes. Between snapshots, `assets/app.js` keeps the riskiest part of the
+page current from the visitor's own browser:
+
+| What | Cadence | RPC call (`getMultipleAccounts` only, max 10 accounts per call) |
+|---|---|---|
+| Scope oracle prices (both price accounts, every reserve's chain) | ~10 s | 1 call, ~9 KB compressed |
+| The tracked loans: `top_loans` + `biggest_near_line` (~35 obligations) | ~15 s | 4 calls, `dataSlice` 16..2288 (the bytes `layout.py` decodes) |
+| Reserve fields that drift: cumulative borrow rate, cToken exchange rate, stored price | ~60 s | 2 calls, `dataSlice` 224..2600, only reserves those loans use |
+
+It then recomputes each tracked loan's health with [`assets/health.js`](kamino_health/web/assets/health.js), a
+line-by-line port of `health.py` and the decoders of `layout.py` (same formula, interest accrual from cumulative borrow
+rates, borrow factors, elevation groups, liquidation thresholds, Scope price chains with the reserve-price fallback).
+Updated values flash briefly (not with `prefers-reduced-motion`), the lists keep their order (closest first, largest
+first, or the column the reader sorted), the reserve price table updates, and the header pill reads
+`Live · prices 4 s ago · slot …`.
+
+- **What is not live**: market-wide totals, bands, asset pairs and the stress test. They need every loan in the market
+  (one `getProgramAccounts` call that is too heavy for a browser) and stay as of the snapshot, labelled
+  "As of snapshot HH:MM UTC". The set of tracked loans is the snapshot's; a loan that becomes risky between snapshots
+  appears with the next snapshot.
+- **Interest accrual**: like the snapshot, live mode uses each reserve's cumulative borrow rate as stored on chain,
+  re-read every 60 s. Between reads the rate moves by roughly APR x 60 s / 1 year (about 1e-6 of the debt at 50% APR),
+  far below the 4 decimals shown.
+- **RPC**: `api.mainnet-beta.solana.com` answers `403 Access forbidden` to every request that carries a browser
+  `Origin` (its CORS preflight succeeds, the request itself is refused), so it cannot serve live mode. The page uses
+  PublicNode's keyless endpoint, which allows CORS. Visitors' browsers connect to it directly (their IP is visible to
+  that provider, as with any RPC); nothing goes through Tractor Beam Labs. Set `KH_LIVE_RPC` to change it.
+- **Failure handling**: requests go one at a time; on an error or HTTP 429 live mode backs off (10 s, 20 s, 40 s ...
+  up to 5 min, or the server's `Retry-After`) and the pill shows "Live paused" over the snapshot values. Nothing is
+  fetched while the tab is hidden. Without JavaScript the page is the plain snapshot.
+- **Parity with Python**: [`tests/fixtures/live_parity.json`](tests/fixtures/live_parity.json) holds real mainnet
+  bytes (35 obligations, the 16 reserves they use, both Scope accounts, the market) plus synthetic edge cases derived
+  from them (elevation-group override, unknown group, zero cumulative rate, unknown reserve, no debt, no collateral),
+  with the results the Python code computes. `tests/test_live_parity.py` checks Python still reproduces them and
+  `tests/test_health_js.mjs` checks the JS port does too, within 1e-6 (the observed difference is ~1e-15). Both run in
+  the deploy workflow, so a drift between the two implementations blocks the deploy. Re-capture with
+  `python tests/fixtures/capture_live.py` only after an intentional change.
+
 ## Snapshot format (`kamino-health/1`)
 
 ```jsonc
@@ -133,7 +177,14 @@ A scenario multiplies the chosen families' prices and recomputes every loan's he
              "scenarios": [{"name": "SOL (incl. LSTs)", "families": ["SOL", "LST"],
                             "rows": [{"drop_pct": 5, "loans": ..., "debt_usd": ..., "new_loans": ..., "new_debt_usd": ...}, ...]}, ...]},
   "reserves": [{"reserve": "...", "symbol": "SOL", "family": "SOL", "price_usd": 57.3, "price_source": "scope",
-                "price_age_s": 4, "liquidation_threshold": 0.8, "borrow_factor": 1.0}, ...]
+                "price_age_s": 4, "liquidation_threshold": 0.8, "borrow_factor": 1.0}, ...],
+  "live": {"rpc": "https://solana-rpc.publicnode.com", "commitment": "confirmed",       // what live mode reads
+           "cadence_s": {"prices": 10, "obligations": 15, "reserves": 60}, "max_accounts_per_request": 10,
+           "obligation_slice": {"offset": 16, "length": 2272}, "reserve_slice": {"offset": 224, "length": 2376},
+           "scope_feeds": ["3NJY...", "3t4J..."], "elevation_groups": {"1": 0.92, ...},
+           "reserves": {"<reserve>": {"symbol": "SOL", "liquidation_threshold": 0.8, "borrow_factor": 1.0,
+                                      "scope_feed": 1, "scope_chain": [0, 65]}, ...},   // scope_feed indexes scope_feeds
+           "obligations": ["...", ...]}                                                  // the tracked loans
 }
 ```
 
@@ -152,6 +203,9 @@ A real example is in [`examples/snapshot.sample.json`](examples/snapshot.sample.
   to 5 decimal places at the same moment.
 - Offline unit tests build synthetic accounts from the documented layout and check decoding, interest accrual,
   elevation groups and the stress math.
+- The live-mode JS port is checked against the Python on real captured accounts in CI (max |health diff| ~1e-15;
+  see [Live mode](#live-mode)). In a browser against mainnet, the live-recomputed health of the 25 closest loans
+  matched the snapshot taken 3 minutes earlier to within 3.5e-5 (prices had moved in between).
 
 ## Approximations and limits
 
@@ -169,7 +223,8 @@ A real example is in [`examples/snapshot.sample.json`](examples/snapshot.sample.
   lag its source by tens of seconds. The page shows the age of every price.
 - Not modelled: Kamino's auto-deleverage / soft-liquidation features, per-reserve deposit/borrow limits, obligation
   orders, and the liquidation bonus / close factor (they affect what a liquidation pays, not whether it is possible).
-- Snapshot only: loans are read at one moment; nothing is stored between runs.
+- Snapshot only: loans are read at one moment; nothing is stored between runs. Live mode refreshes only the tracked
+  loans and the prices, not the market-wide figures.
 
 ## Safety
 
