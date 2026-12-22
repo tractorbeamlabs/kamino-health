@@ -524,6 +524,16 @@ LOGO = ("<svg class='logo' viewBox='0 0 32 32' aria-hidden='true' focusable='fal
         "10a4 3.4 0 0 1 8 0z' fill='#cce3fd'/><rect x='14' y='19.6' width='4' height='4' rx='1' fill='#fff'/></svg>")
 
 
+LOST = ("<svg class='lost' viewBox='0 0 220 220' aria-hidden='true' focusable='false'>"
+        "<circle cx='110' cy='110' r='104' fill='#0f1b2d'/>"
+        "<g fill='#fff'><circle cx='46' cy='62' r='1.4'/><circle cx='172' cy='48' r='1.2'/><circle cx='160' cy='150' "
+        "r='1.5'/><circle cx='58' cy='160' r='1.1'/><circle cx='100' cy='30' r='1'/><circle cx='190' cy='106' r='1'/></g>"
+        "<g class='ufo'><path d='M98 92h24l40 92H58z' fill='#338ced' opacity='.25'/><path d='M104 92h12l20 92H84z' "
+        "fill='#84b9f3' opacity='.35'/><ellipse cx='110' cy='86' rx='38' ry='12' fill='#fff'/><path d='M93 81a17 15 0 0 1 "
+        "34 0z' fill='#cce3fd'/></g><text x='110' y='170' text-anchor='middle' font-size='34' font-weight='700' "
+        "fill='#cce3fd' font-family='system-ui,sans-serif' opacity='.85'>?</text></svg>")
+
+
 def head(title: str, site_url: str, v: dict, desc: str = DESCRIPTION, base: str = "", refresh_s=None,
          noindex: bool = False) -> str:
     def a(p):
@@ -575,7 +585,7 @@ def topbar(s, base: str = "") -> str:
                  f"{e(human_utc(s))}</time></span></div>")
         nav = ("<nav class='nav' aria-label='Sections'><a href='#overview'>Overview</a><a href='#stress'>Stress test</a>"
                "<a href='#positions'>Positions</a><a href='#method'>Method</a><a href='#api'>API</a></nav>")
-    return f"""<a class='skip' href='#main'>Skip to content</a>
+    return f"""<a class='skip' href='#main'>Skip to content</a><div class='beam' aria-hidden='true'></div>
 <header class='top'><div class='top-in'>
  <a class='brand' href='{base or './'}'>{LOGO}<span><b>{e(PRODUCT)}</b><small>by {e(BRAND)}</small></span></a>
  {nav}
@@ -592,7 +602,7 @@ def footer(s, base: str = "") -> str:
         stamp = (f"<p>Snapshot {e(human_utc(s))} · slot {count(s.get('slot'))} · schema "
                  f"<code>{e(s.get('schema') or '')}</code> · rebuilt about every 15 minutes by GitHub Actions.</p>")
     return f"""<footer class='foot'><div class='foot-in'>
- <div class='foot-brand'>{LOGO}<div><b>{e(BRAND)}</b><p>Open-source tools for on-chain risk transparency on Solana.</p></div></div>
+ <div class='foot-brand'>{LOGO}<div><b>{e(BRAND)}</b><p class='tagline'>Beaming on-chain risk into view.</p><p>Open-source risk transparency tools for Solana.</p></div></div>
  <div class='foot-cols'>
   <div><h2>Project</h2><a href='{REPO_URL}'>Source code on GitHub</a><a href='{REPO_URL}#readme'>Documentation</a><a href='{REPO_URL}/blob/main/LICENSE'>MIT License</a></div>
   <div><h2>Data</h2><a href='{base}data/latest.json'>data/latest.json</a><a href='{REPO_URL}#how-it-works'>Methodology</a><span>Source: Solana mainnet, Scope oracle</span></div>
@@ -643,7 +653,8 @@ def render_404(site_url: str = DEFAULT_SITE_URL, versions=None) -> str:
     base = base if base.endswith("/") else base + "/"
     return (head(f"Page not found | {PRODUCT}", site_url, versions or {}, base=base, noindex=True) +
             "\n<body>\n" + topbar(None, base) +
-            f"<main id='main' class='wrap nf'><p class='eyebrow'><span class='pill'>404</span></p>"
-            f"<h1>This page does not exist</h1><p class='lede'>The dashboard lives at the site root.</p>"
+            f"<main id='main' class='wrap nf'>{LOST}<p class='eyebrow'><span class='pill'>404 · Lost in space</span></p>"
+            f"<h1>Nothing in the beam here</h1><p class='lede'>This page drifted out of range. The dashboard lives at "
+            f"the site root.</p>"
             f"<p><a class='btn' href='{e(base)}'>Open the dashboard</a></p></main>" + footer(None, base) +
             "\n</body>\n</html>\n")
